@@ -1,0 +1,21 @@
+# Christian Lawson Books
+
+> Author home page for Christian Lawson, listing his books with links to
+> buy or read each one free.
+
+## Books
+
+- [Pool: The Mental Game Is 80%](https://books.apple.com/us/book/pool-the-mental-game-is-80/id6822170641):
+  foreword by Jennifer Barretta. A pool psychology book on the mental
+  game of competitive pool.
+- [Super Intelligence: It Will Not Be Controlled](https://books.apple.com/us/book/super-intelligence-it-will-not-be-controlled/id6822573814):
+  a book on AI and the Internet Computer Protocol.
+- [Small Business Security: Why Vigilance Alone Is Not Enough](https://tinyurl.com/TheSecurityBook):
+  a free small business cybersecurity book, with a free guide at
+  [stopaihacking.com](https://stopaihacking.com) in nine languages.
+
+## Notes
+
+- Small Business Security and its guide are free, with no sign up
+  required. Pool and Super Intelligence are paid, available on Apple
+  Books, Amazon, Spotify and Google Play, and direct from the author.
