@@ -81,6 +81,8 @@ p{margin:0;color:var(--muted);font-size:.95rem}
 .btn.librofm{background:#E8543A;color:#FFFFFF}
 .btn.kobo{background:#BF0000;color:#FFFFFF}
 .btn.everand{background:#1A1A1A;color:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.everand{background:#FFFFFF;color:#000000}}
+:root[data-theme="dark"] .btn.everand{background:#FFFFFF;color:#000000}
 footer{color:var(--muted);font-size:.85rem;text-align:center}
 @media (min-width:560px){.book{grid-template-columns:120px minmax(0,1fr);gap:20px}.book img{width:120px}h2{font-size:1.7rem}}
 </style>
