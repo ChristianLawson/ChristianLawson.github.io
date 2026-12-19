@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The 80% Training Room</title>
+<meta name="description" content="Daily and weekly pool drills for 300, 400 and 500 Fargo players, and the mental routines from Pool: The Mental Game Is 80%. Your progress and notes stay on your own device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: a practice room on one long page. Felt hero, rail diamond dividers, each section a station at the table. */
+:root{
+  --bg:#f3f6f2; --surface:#ffffff; --surface-2:#e8eee9; --ink:#13211c; --muted:#4f6159; --line:#d3ddd6;
+  --cloth:#0d5a44; --cloth-ink:#ffffff; --chalk:#2563c9; --chalk-soft:#dce7fa; --ivory:#fbf7ec; --brass:#a5761f;
+  --hero-bg:#0b4a38; --hero-ink:#f6f3e8; --hero-muted:#c9d9cf; --diamond:#e9dcae;
+  --good:#1d7a4c; --warn:#a65a00;
+  --font:Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --r:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1411; --surface:#12201b; --surface-2:#182a23; --ink:#e6eee9; --muted:#a0b4ab; --line:#25392f;
+  --cloth:#48b98f; --cloth-ink:#06120d; --chalk:#7fb0ff; --chalk-soft:#1b2c48; --ivory:#1a2620; --brass:#d8a94c;
+  --hero-bg:#0a3427; --hero-ink:#f3efe2; --hero-muted:#b8cbc0; --diamond:#d9c88f;
+  --good:#5fd39a; --warn:#f0a64a; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--chalk)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--chalk);outline-offset:2px;border-radius:6px}
+.tab-num{font-variant-numeric:tabular-nums}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative}
+.hero .wrap{padding-block:64px 64px;display:grid;gap:20px}
+.hero-kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted)}
+.hero h1{font-size:clamp(2.6rem,8vw,4.8rem);font-weight:700;letter-spacing:-.01em;line-height:1.05;color:var(--diamond)}
+.hero h1 span{display:block;color:var(--hero-ink)}
+.hero .lede{font-size:1.05rem;max-width:58ch;color:var(--hero-muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;padding:10px 16px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;background:var(--chalk);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--hero-muted);color:var(--hero-ink)}
+.btn.line{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.small{padding:6px 12px;font-size:.92rem}
+.btn.warn{background:transparent;border-color:var(--warn);color:var(--warn)}
+.rail{height:14px;background:
+  radial-gradient(circle at center, var(--diamond) 0 3px, transparent 3.5px) 0 50%/calc(100%/8) 14px repeat-x, #3b2a17}
+/* Sticky nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:700;font-size:.88rem;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:var(--surface-2)}
+
+/* Sections */
+section{padding-block:56px 8px}
+.sec-head{display:grid;gap:8px;margin-bottom:24px}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cloth)}
+.sec-head h2{font-size:clamp(1.4rem,3.2vw,1.9rem)}
+.sec-head p{color:var(--muted);max-width:66ch;font-size:.95rem}
+.diamonds{display:flex;gap:calc((100% - 8*10px)/7);margin-top:48px}
+.diamonds i{width:10px;height:10px;background:var(--line);transform:rotate(45deg)}
+.note{background:var(--chalk-soft);border-radius:var(--r);padding:12px 16px;font-size:.9rem;max-width:72ch}
+.note b{color:var(--ink)}
+.pull{margin:72px auto 0;padding:0;max-width:26ch;text-align:center}
+.pull p{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:700;line-height:1.15;color:var(--cloth);text-wrap:balance}
+.pull small{display:block;margin-top:12px;font-size:.95rem;color:var(--muted);text-wrap:balance}
+.grid{display:grid;gap:16px}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.panel h3{font-size:1.12rem;margin-bottom:8px}
+.panel p+p{margin-top:8px}
+.credit{font-size:.8rem;color:var(--muted);margin-top:10px}
+.credit b{color:var(--cloth);font-weight:700}
+ol.steps,ul.plain{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.kicker{font-weight:700;color:var(--cloth)}
+
+/* My progress */
+.progress-panel{border-left:4px solid var(--cloth)}
+.welcome{font-size:1.15rem;font-weight:700;margin-top:4px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:16px}
+.stat{background:var(--surface-2);border-radius:8px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.stat b{font-size:1.7rem;color:var(--cloth);line-height:1.1}
+.stat span{font-size:.9rem;color:var(--muted)}
+.stat a{font-size:.88rem;font-weight:700}
+.bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:14px;max-width:560px}
+.bar i{display:block;height:100%;background:var(--cloth);width:0;transition:width .4s}
+.device{font-size:.92rem;color:var(--muted);margin-top:14px;max-width:72ch}
+.device b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.status-msg{font-size:.92rem;margin-top:10px;color:var(--good);font-weight:700}
+.status-msg.bad{color:var(--warn)}
+.confirm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+
+/* Notes boxes */
+details.mynotes{margin-top:20px;max-width:820px}
+details.mynotes>summary{cursor:pointer;list-style:none;font-weight:700;color:var(--cloth);display:flex;gap:8px;align-items:center}
+details.mynotes>summary::-webkit-details-marker{display:none}
+details.mynotes>summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;border:2px solid var(--cloth);font-size:.9rem;line-height:1}
+details.mynotes[open]>summary::before{transform:rotate(45deg)}
+details.mynotes .hint{font-size:.85rem;color:var(--muted);margin-top:8px}
+.has-note{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chalk-soft);color:var(--ink)}
+.done-row{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:6px;cursor:pointer}
+.done-row input{width:20px;height:20px;accent-color:var(--cloth)}
+.dnote{min-height:70px!important;margin-top:6px}
+.tag.donetag{background:var(--cloth);color:var(--cloth-ink)}
+details.card.is-done{border-left:4px solid var(--cloth)}
+
+/* Plans */
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.level-btn{font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.level-btn .ball{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);border:2px solid var(--ink);font-size:.82rem}
+.level-btn[aria-selected="true"]{border-color:var(--cloth);background:var(--cloth);color:var(--cloth-ink)}
+.level-btn[aria-selected="true"] .ball{border-color:var(--cloth-ink);color:var(--ink)}
+.plan-top{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:16px}
+.focus{font-size:1.15rem}
+.session li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.session{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.mins{font-weight:700;color:var(--brass);font-size:.9rem;min-width:5.6em}
+.drill-link{font:inherit;color:var(--chalk);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:700;text-align:left}
+.week{display:grid;gap:8px;margin-top:6px}
+.day{display:grid;grid-template-columns:auto 6em 1fr;gap:12px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.day input{width:20px;height:20px;margin-top:3px;accent-color:var(--cloth)}
+.day .dname{font-weight:700}
+.day.done{background:var(--surface-2)}
+.day.done .dtext{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.levelup{border-left:4px solid var(--brass)}
+.row-end{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.muted{color:var(--muted)}
+
+/* Drill library */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search input{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;flex:1 1 240px;max-width:420px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+details.card[open]{border-color:var(--cloth)}
+details.card summary{cursor:pointer;list-style:none;display:grid;gap:6px}
+details.card summary::-webkit-details-marker{display:none}
+.card-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card-title h4{font-size:1.1rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.tag.lv{background:var(--ivory);color:var(--ink);border:1px solid var(--line)}
+.purpose{color:var(--muted);font-size:.98rem}
+.how{margin-top:10px;display:grid;gap:8px}
+.more{font-size:.85rem;color:var(--chalk);font-weight:700}
+details.card[open] .more{display:none}
+.count{font-size:.95rem;color:var(--muted)}
+
+/* Quiz */
+.quiz{display:grid;gap:14px;max-width:820px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin:0;background:var(--surface);min-width:0}
+legend{float:left;width:100%;font-weight:700;padding:0;margin:0 0 10px;font-size:1.1rem;line-height:1.3;color:var(--ink)}
+legend+*{clear:both}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 6px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--surface-2)}
+.opt input{margin-top:4px;accent-color:var(--cloth);width:18px;height:18px}
+.result{display:grid;gap:14px}
+.result-head{background:var(--cloth);color:var(--cloth-ink);border-radius:var(--r);padding:18px 20px}
+.result-head h3{font-size:1.6rem}
+.kv{display:grid;grid-template-columns:minmax(8em,11em) 1fr;gap:8px 16px}
+.kv dt{font-weight:700;color:var(--cloth)}
+.kv dd{margin:0}
+@media (max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
+
+/* Breath pacer */
+.pacer{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}
+.orb-wrap{display:grid;place-items:center;min-height:250px}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%, var(--ivory), var(--surface-2) 70%);border:3px solid var(--cloth);display:grid;place-items:center;text-align:center;transform:scale(.7);transition:transform linear}
+.orb b{display:block;font-size:1.05rem}
+.orb span{font-size:2rem;font-weight:700}
+.pat{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Triage */
+.triage-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.triage-out{min-height:180px}
+
+/* Team hour timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.timeline div{padding:14px;background:var(--surface);border-right:1px solid var(--line);min-width:0}
+.timeline div:last-child{border-right:0}
+.timeline b{display:block;color:var(--brass);font-size:.9rem}
+@media (max-width:700px){.timeline{grid-template-columns:1fr}.timeline div{border-right:0;border-bottom:1px solid var(--line)}.timeline div:last-child{border-bottom:0}}
+
+/* Ladder */
+.ladder{display:grid;gap:8px;max-width:720px}
+.rung{display:grid;grid-template-columns:3em 1fr;gap:12px;align-items:center;padding:10px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.rung b{font-size:1.4rem;color:var(--cloth);text-align:center}
+
+/* Shot clock */
+.clock{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.clock-face{font-size:3rem;font-weight:700;min-width:3.2ch;text-align:center;color:var(--cloth)}
+.clock-face.low{color:var(--warn)}
+
+/* Slump */
+select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.check-out{margin-top:14px}
+
+/* Prompts */
+.prompt{font-size:1.35rem;font-weight:700;max-width:52ch}
+textarea{font:inherit;width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+
+/* Book */
+.booknote{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:8px;max-width:72ch;font-size:.95rem;color:var(--muted)}
+.booknote h3{font-size:1.05rem;color:var(--ink)}
+.booklinks a{color:var(--chalk)}
+details.fold{padding:0}
+details.fold>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold .q{font-size:1.1rem;font-weight:700;color:var(--ink);line-height:1.25}
+details.fold .q::after{content:"  +";color:var(--cloth)}
+details.fold[open] .q::after{content:""}
+details.fold .topic{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+details.fold .tease{font-size:.92rem;color:var(--muted)}
+details.fold>*:not(summary){margin-left:20px;margin-right:20px}
+details.fold[open]{padding-bottom:18px;border-color:var(--cloth)}
+.mind input[type=text],.mind textarea{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:420px}
+.mind textarea{max-width:none;min-height:100px}
+.name-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.name-row input{max-width:240px}
+.say{font-size:1.25rem;font-weight:700;color:var(--cloth);margin:10px 0}
+.mind .grid{gap:12px}
+.coach{max-width:820px;display:grid;gap:14px}
+.soon{justify-self:start;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.coach .fine{font-size:.85rem;color:var(--muted)}
+footer{padding-block:40px 60px;color:var(--muted);font-size:.92rem}
+footer .grid{gap:10px}
+.matchday{border-left:4px solid var(--cloth);margin-bottom:20px}
+.matchday h3{font-size:1.35rem;margin-top:4px}
+.md-steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px;counter-reset:md}
+.md-steps li{display:grid;grid-template-columns:2em 1fr;gap:12px;align-items:start}
+.md-steps li::before{counter-increment:md;content:counter(md);width:2em;height:2em;border-radius:50%;background:var(--cloth);color:var(--cloth-ink);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.md-steps input{margin-top:6px}
+.startplan{border-left:4px solid var(--brass)}
+.log-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+.log-row label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.log-row input{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:7em}
+.bars{display:flex;gap:8px;align-items:flex-end;height:150px;margin-top:16px;max-width:560px}
+.bars .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0;height:100%;font-size:.78rem;color:var(--muted)}
+.bars .col i{display:block;width:100%;max-width:44px;background:var(--cloth);border-radius:4px 4px 0 0}
+.bars .col b{color:var(--ink);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">The Training Room for Pool: The Mental Game Is 80%</p>
+    <h1><span>Just you and the table.</span>Nothing else matters.</h1>
+    <p class="lede">Start where you are. Pick your level, do one session at a time, and treat every miss as information, not a verdict. Daily and weekly drills for 300, 400 and 500 Fargo players, and the mental routines from the book, for players on their own and on a team.</p>
+    <div class="cta">
+      <a class="btn" href="#plans">Find your plan</a>
+      <a class="btn ghost" href="#progress">My progress</a>
+      <a class="btn ghost" href="#quiz">Take the personality quiz</a>
+      <a class="btn ghost" href="#matchday">Playing today?</a>
+    </div>
+  </div>
+  <div class="rail" aria-hidden="true"></div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#progress">My Progress</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
+  </div>
+</nav>
+
+<main>
+<!-- MY PROGRESS -->
+<section id="progress" style="padding-top:40px">
+  <div class="wrap">
+    <div class="panel progress-panel">
+      <p class="eyebrow">My progress</p>
+      <p class="welcome" id="welcome"></p>
+      <div class="stats" id="stats"></div>
+      <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
+      <p class="muted" id="bar-label" style="font-size:.9rem;margin-top:6px"></p>
+      <p class="device"><b>Your progress and notes stay on this device only.</b> They are saved in this browser, on this phone or computer. Nothing you tick or write is sent to anyone, and there is no sign up. To move them to another device, save a backup file here and open it there.</p>
+      <div class="tools">
+        <button class="btn line small" type="button" id="bk-save">Save a backup file</button>
+        <button class="btn line small" type="button" id="bk-load">Open a backup file</button>
+        <input type="file" id="bk-file" accept=".json,application/json" hidden>
+        <button class="btn warn small" type="button" id="clr-ask">Clear my progress and notes</button>
+      </div>
+      <div id="clr-confirm" class="confirm-row" hidden>
+        <span>This removes every tick, number and note on this device. It cannot be undone.</span>
+        <button class="btn warn small" type="button" id="clr-yes">Yes, clear everything</button>
+        <button class="btn line small" type="button" id="clr-no">Keep everything</button>
+      </div>
+      <p class="status-msg" id="tool-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station one</p>
+      <h2>Your training plan by Fargo rating</h2>
+      <p>Start where you are, not where you think you should be. Pick the level closest to your rating, do the daily session, and tick off each day. Tap any drill name to open it.</p>
+    </div>
+    <p class="note"><b>A suggested plan.</b> The book does not assign drills to Fargo levels. This grouping is a suggested plan built from the drills in the book. The book does say that by around 500 Fargo the object ball is no longer the problem, so the 500 plan leans on pressure, decisions and recovery.</p>
+    <div class="levels" role="tablist" aria-label="Fargo level" style="margin-top:20px">
+      <button class="level-btn" role="tab" id="tab-300" aria-selected="true" data-level="300"><span class="ball">300</span>Build the stroke</button>
+      <button class="level-btn" role="tab" id="tab-400" aria-selected="false" data-level="400"><span class="ball">400</span>Practice with purpose</button>
+      <button class="level-btn" role="tab" id="tab-500" aria-selected="false" data-level="500"><span class="ball">500</span>Win under pressure</button>
+    </div>
+    <div id="plan-out" role="tabpanel" aria-live="polite"></div>
+    <div class="panel" id="numbers" style="margin-top:16px">
+      <p class="eyebrow">Your numbers</p>
+      <h3 style="margin-top:4px">Watch yourself get better</h3>
+      <p class="muted" style="margin-top:6px">Pick one test from the book, run it, and log your number. Saved only on this device.</p>
+      <div class="log-row">
+        <label>Test<select id="log-m"></select></label>
+        <label><span id="log-lbl">Your number</span><input type="number" id="log-v" inputmode="numeric"></label>
+        <button class="btn small" type="button" id="log-save">Log it</button>
+      </div>
+      <p class="credit" id="log-std"></p>
+      <div id="log-out" aria-live="polite"></div>
+    </div>
+    <div class="mynotes-slot" data-notes="plans" data-label="My notes on my training plan"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- MINDSET -->
+<section id="mindset" class="mind">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The one that matters most</p>
+      <h2>Before the match, after a loss</h2>
+      <p>The voice that says you are going to lose before you even break, and the one that will not stop on the drive home. Every pool hall has it. These four tools are tested in published research. Open one, try it this week, and see what changes.</p>
+    </div>
+    <div class="panel matchday" id="matchday">
+      <p class="eyebrow">Match day</p>
+      <h3>Playing today, or just finished?</h3>
+      <p class="muted" style="margin-top:6px">Tap one. It pulls together what you write in this section, so on the night you only have to follow it.</p>
+      <div class="cta" style="margin-top:12px"><button class="btn" type="button" id="md-before">I play today</button><button class="btn line" type="button" id="md-after">I just finished a match</button></div>
+      <div class="md-out" id="md-out" aria-live="polite"></div>
+    </div>
+    <div class="name-row"><label for="my-name" class="kicker">What should we call you?</label><input type="text" id="my-name" placeholder="Your first name" autocomplete="given-name"></div>
+    <div class="grid">
+      <details class="panel fold"><summary><span class="q">Why should you talk to yourself by name?</span><span class="tease">A tiny change in words that puts space between you and the panic.</span></summary>
+        <p>Before the match, talk to yourself the way a coach would, with your name and not with "I".</p>
+        <p class="say" id="name-line"></p>
+        <p>In seven studies, people who coached themselves this way felt less distress, performed better, and replayed the event less afterwards.</p>
+        <p class="credit"><b>Kross and colleagues,</b> Journal of Personality and Social Psychology, 2014.</p>
+      </details>
+      <details class="panel fold"><summary><span class="q">What will you do the moment doubt shows up?</span><span class="tease">Decide now, so you do not have to decide then.</span></summary>
+        <p>Write one if-then plan before you play. The doubt may still come. Your answer is already waiting for it.</p>
+        <p style="margin-top:10px"><label for="if-a" class="kicker">If</label><br><input type="text" id="if-a" placeholder="I think I am going to lose"></p>
+        <p style="margin-top:8px"><label for="if-b" class="kicker">then I will</label><br><input type="text" id="if-b" placeholder="take one slow breath and pick my spot"></p>
+        <p style="margin-top:10px">Plans like this helped athletes keep disruptive thoughts and feelings from pulling them off their goal.</p>
+        <p class="credit"><b>Achtziger, Gollwitzer and Sheeran,</b> Personality and Social Psychology Bulletin, 2008. Your plan is saved only on this device.</p>
+      </details>
+      <details class="panel fold"><summary><span class="q">What do you say to yourself on the drive home?</span><span class="tease">The loss is over. The story you tell about it is not.</span></summary>
+        <p>After a loss, write a few lines to yourself the way you would write to a friend who just lost the same match. Say what happened, remember that every player loses matches like this, and name one thing to work on.</p>
+        <p style="margin-top:10px"><textarea id="letter" placeholder="Dear me..." aria-label="Your letter"></textarea></p>
+        <p style="margin-top:8px">Self-critical women college athletes who wrote like this for a week were less self-critical, replayed mistakes less and worried less about mistakes, and the change was still there four weeks later.</p>
+        <p class="credit"><b>Mosewich and colleagues,</b> Journal of Sport and Exercise Psychology, 2013. Your letter is saved only on this device.</p>
+      </details>
+      <details class="panel fold"><summary><span class="q">Which words should you say over the shot?</span><span class="tease">In a precision game, a short instruction beats a pep talk.</span></summary>
+        <p>Pick one or two short instruction words for your stroke, like "smooth" or "stay down", and practice with them until they come on their own.</p>
+        <p style="margin-top:8px">A review of 32 studies found that instruction words helped most on precision skills, while pep talk like "give it everything" suited strength and endurance.</p>
+        <p class="credit"><b>Hatzigeorgiadis and colleagues,</b> Perspectives on Psychological Science, 2011.</p>
+      </details>
+    </div>
+    <p class="credit" style="margin-top:14px">These four tools come from published research, not from the book.</p>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>You will drift. Every player drifts.</p><small>The good player is not the one who never drifts. They notice when they have, and they come back faster.</small></blockquote></div>
+
+<!-- DRILLS -->
+<section id="drills">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station two</p>
+      <h2>The drill library</h2>
+      <p>Every drill here comes from the book, credited the way the book credits it. You do not need all of them. Pick one, tap the card, and run it. When you have run it, tick it off and jot down how it went.</p>
+    </div>
+    <div class="filters" id="cat-filters" aria-label="Filter by type"></div>
+    <div class="filters" id="lvl-filters" aria-label="Filter by level"></div>
+    <div class="search">
+      <label for="drill-search" class="muted">Search</label>
+      <input id="drill-search" type="search" placeholder="Try break, safety, breath or Hohmann">
+      <span class="count tab-num" id="drill-count"></span>
+    </div>
+    <div class="cards" id="drill-cards"></div>
+    <div class="mynotes-slot" data-notes="drills" data-label="My notes on the drills"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>The best players are not different from you.</p><small>They worked on these things intentionally, and now they run automatically.</small></blockquote></div>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station three</p>
+      <h2>Which pool personality are you?</h2>
+      <p>The Mind Game Diagnostic from the book. Five questions. Choose what you actually do at the table, not what you think you should do.</p>
+    </div>
+    <form class="quiz" id="quiz-form"></form>
+    <div class="row-end" style="max-width:820px">
+      <span class="muted" id="quiz-progress">0 of 5 answered</span>
+      <button class="btn" type="button" id="quiz-go">Show my personality</button>
+    </div>
+    <div id="quiz-result" class="result" style="margin-top:20px;max-width:820px" aria-live="polite"></div>
+    <div class="mynotes-slot" data-notes="quiz" data-label="My notes on my pool personality"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>You belong here. You have always belonged here.</p><small>Now go solve the puzzle.</small></blockquote></div>
+
+<!-- SOLO -->
+<section id="solo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station four</p>
+      <h2>Mental technique for the single player</h2>
+      <p>The routine, the reset, the breath, and what to do when the match starts slipping. Build every one of these in practice, so it is there when nothing else is.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <h3 data-q="What do great players do before every single shot?">The pre-shot routine</h3>
+        <p>Same order, every shot. The short ones, the long ones, the one that decides the match.</p>
+        <ol class="steps">
+          <li><b>Decide standing up.</b> Shot, cue ball destination, speed and spin, all settled before you bend. If doubt comes back once you are down, stand up and decide again.</li>
+          <li><b>Chalk as the switch.</b> Chalk out, you are thinking. Chalk away, the decision is made.</li>
+          <li><b>Something for the body.</b> One breath and a stance check.</li>
+          <li><b>Three looks, in order.</b> The spot on the cue ball, the spot on the object ball, the pocket.</li>
+          <li><b>Stop, settle, draw back, pause, deliver, stay down.</b></li>
+          <li><b>Freeze</b> until every ball stops rolling.</li>
+        </ol>
+        <p class="credit"><b>From the book,</b> with the standing decision and chalk switch from Larry Nicholson, the three looks from Thorsten Hohmann, and the six step sequence from Mark Finkelstein.</p>
+      </div>
+      <div class="panel">
+        <h3 data-q="Where are matches really lost?">After the miss</h3>
+        <p>The match is rarely lost on the miss. It is lost in the thirty seconds after it.</p>
+        <ol class="steps">
+          <li><b>Three second reset.</b> Give yourself exactly three seconds to treat what happened as data. Then move on.</li>
+          <li><b>A fact, not a verdict.</b> "The cue ball was two inches right." Never "I am an idiot."</li>
+          <li><b>Name the part that drifted.</b> Head lifting, skipped pause, quick backswing. A routine turns a miss into a diagnosis.</li>
+          <li><b>Micro ritual.</b> One physical action, like a tap of the tip on your shoe, that closes the last shot. The next shot is a clean page.</li>
+        </ol>
+        <p class="credit"><b>From the book,</b> with the drifted part idea from Mark Finkelstein.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="pacer" style="margin-top:16px">
+      <h3>Breath pacer</h3>
+      <p>Pick a breath and follow the ball. Pool is an accuracy sport, so your default should skew slow. Keep the breath comfortable, and if you ever feel lightheaded, breathe normally.</p>
+      <div class="pacer" style="margin-top:12px">
+        <div>
+          <div class="pat" id="breath-pats" role="radiogroup" aria-label="Breathing pattern"></div>
+          <p id="breath-desc" style="margin-top:12px"></p>
+          <p class="credit" id="breath-credit"></p>
+          <div class="cta" style="margin-top:12px">
+            <button class="btn" type="button" id="breath-start">Start</button>
+            <button class="btn line" type="button" id="breath-stop">Stop</button>
+          </div>
+        </div>
+        <div class="orb-wrap" aria-live="polite"><div class="orb" id="orb"><div><b id="orb-phase">Ready</b><span id="orb-count" class="tab-num"></span></div></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>Recovery triage: which block am I in?</h3>
+      <p>Ask in order. The first honest yes is your answer. If two feel true, start with the one tied to your strongest emotion. Calm the body first.</p>
+      <div class="triage-btns" id="triage-btns" style="margin-top:12px"></div>
+      <div class="triage-out" id="triage-out" aria-live="polite"></div>
+    </div>
+
+    <div class="grid cols-3" style="margin-top:16px">
+      <div class="panel">
+        <h3 data-q="Why do players fall apart when they are winning?">Holding a lead</h3>
+        <p>Up four to nothing, the win starts to feel like property, and a player guarding property plays not to lose.</p>
+        <ul class="plain">
+          <li><b>Make the next rack 0 to 0.</b> Ask what this table needs, the way you did at the start.</li>
+          <li><b>The Peace Check.</b> When ahead, one slow breath and one phrase before you get down: "Ahead is allowed. Calm is the plan."</li>
+          <li><b>Do not suffer it twice.</b> Pay the price when the bill arrives, not one minute earlier.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-q="What should you do in the ten minutes between matches?">Between matches</h3>
+        <p>Five moves, ten minutes, so the second match gets the player who won the first.</p>
+        <ol class="steps">
+          <li><b>Discharge.</b> A brisk walk for two or three minutes.</li>
+          <li><b>Breathe.</b> Make the exhale the longest part.</li>
+          <li><b>Refuel.</b> Water and something small to eat.</li>
+          <li><b>Bank it.</b> Name what won it in one sentence, say "banked," and put it away.</li>
+          <li><b>Re-warm.</b> A few easy strokes, or thirty seconds picturing your first break.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 data-q="How do you make the game ball feel like any other ball?">The winning ball</h3>
+        <p>Five tricks for the game ball, paraphrased in the book from Jennifer Barretta.</p>
+        <ol class="steps">
+          <li>Picture your home table, where you have made it a thousand times.</li>
+          <li>Take a walk after a great shot. Lap the table, sip water, towel the shaft.</li>
+          <li>Dedicate the shot to someone you love.</li>
+          <li>Go down firing. If you are going to miss, miss with authority.</li>
+          <li>If you are not sure, get up, as many times as it takes.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="panel">
+        <h3 data-q="What should you do 72 hours before a tournament?">Tournament countdown</h3>
+        <ul class="plain">
+          <li><span class="kicker">72 hours out.</span> Equipment check. Shaft clean, tip verified, ferrule inspected.</li>
+          <li><span class="kicker">48 hours out.</span> Physical rest. Light stretching only. Sleep is practice.</li>
+          <li><span class="kicker">24 hours out.</span> High protein, low glycemic load. No late caffeine.</li>
+          <li><span class="kicker">Day of.</span> Fifteen minutes of straight-in shots, then ten minutes of distance control. No score. Just feel.</li>
+          <li><span class="kicker">Between matches.</span> No draining conversations, no social media. Light breathing and light movement.</li>
+          <li><span class="kicker">After every match.</span> Three breaths, one honest note, then let it go.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-q="What is your opponent's body telling you?">Reading the opponent</h3>
+        <p>You play the table, not the opponent. Reading only notices pressure that is already there.</p>
+        <ul class="plain">
+          <li><b>Tempo.</b> Rushing means adrenaline is winning. Freezing means the mind grabbed the stroke.</li>
+          <li><b>Hands and breath.</b> Chalking without purpose, a strangled grip, breath up in the chest.</li>
+          <li><b>The chair.</b> Composed players watch the table. Rattled players stare at the floor or the phone.</li>
+          <li><b>Choices.</b> Hero shots in place of percentages is the clearest tilt signal in pool.</li>
+        </ul>
+        <p style="margin-top:10px">What you do with the read: almost nothing. Do not talk, do not smile at a miss. Choose the safety that leaves them the long, thin cut while their hands are loud. And remember the mirror: your steady routine is your privacy. Sharking is a confession.</p>
+      </div>
+    </div>
+    <div class="mynotes-slot" data-notes="solo" data-label="My notes on my routine and reset"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>Every player breaks.</p><small>The difference is not whether the wheels come off. It is how fast they get them back on.</small></blockquote></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station five</p>
+      <h2>Mental technique for the team player</h2>
+      <p>Most league players spend more hours with teammates than with some friends and know almost nothing about how they decide. These exercises make decisions visible, so a team starts playing the same pool.</p>
+    </div>
+
+    <div class="panel">
+      <h3 data-q="How do you practice with a friend without it turning into an argument?">The rules of a good partner session</h3>
+      <p>Agree on these before the first ball. They take thirty seconds.</p>
+      <ul class="plain">
+        <li><b>Ask before advising,</b> and expect to be asked.</li>
+        <li><b>Talk about decisions, not strokes.</b> "What shot did you choose and why" helps. "Your elbow drops" does not, unless it was asked for.</li>
+        <li><b>Score the process</b> when the drill says to, not the pots.</li>
+        <li><b>Say "good shot" out loud,</b> briefly, every time.</li>
+        <li><b>Lose without commentary.</b></li>
+        <li><b>Finish on time.</b> Whoever asked for the session sets the end time.</li>
+      </ul>
+      <p class="credit"><b>From the book.</b> The partner rules, exercises and Team Hour are the book's own, built from ordinary pool room practice.</p>
+    </div>
+
+    <h3 style="margin:28px 0 12px;font-size:1.35rem">The Team Hour</h3>
+    <p class="muted" style="margin-bottom:12px;max-width:66ch">Sixty minutes, four or five players, one or two tables. Nobody is the coach. The captain keeps time. Run it every other week.</p>
+    <div class="timeline">
+      <div><b>Minutes 0 to 15</b>Watch and Name in pairs, rotating who watches.</div>
+      <div><b>Minutes 15 to 30</b>The Five Second Runout, two players per table, others watching the decisions.</div>
+      <div><b>Minutes 30 to 45</b>The Combined Target as a whole team, one shared number.</div>
+      <div><b>Minutes 45 to 60</b>Losing Practice as short races. Everyone names one thing learned about a teammate's decisions.</div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;font-size:1.35rem">Partner and team exercises</h3>
+    <div class="cards" id="team-cards"></div>
+
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="panel">
+        <h3 data-q="What do you do with the teammate who makes it hard?">The teammate who makes it hard</h3>
+        <ul class="plain">
+          <li><b>The unasked coach.</b> Say "ask before advising" out loud at the start, kindly, as a rule for everyone.</li>
+          <li><b>The sulker.</b> Losing Practice gives the loss a script.</li>
+          <li><b>The joker.</b> The Silent Game usually works, because it removes the audience.</li>
+          <li><b>The one who never shows.</b> Invite them to the Team Hour with a start and an end time. People come to things with edges.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-q="What should you be doing while you sit in the chair?">Team night habits from the book</h3>
+        <ul class="plain">
+          <li><b>The chair game.</b> Every time you sit, find three things: how the last rail shot rolled, which pocket the opponent avoided, what the table did on the last soft shot.</li>
+          <li><b>Not every event is the exam.</b> Give each night a job: mental game, shotmaking, position. Only one is the event you peak for.</li>
+          <li><b>Win warm.</b> The handshake, a real word about a shot they played. Grace in victory is the final competency.</li>
+        </ul>
+        <p class="credit"><b>The chair game and "not every event is the exam"</b> are built on Mark Finkelstein's principles.</p>
+      </div>
+    </div>
+    <div class="mynotes-slot" data-notes="team" data-label="My notes on my team and partners"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>The table does not care who you came with.</p></blockquote></div>
+
+<!-- PRESSURE -->
+<section id="pressure">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station six</p>
+      <h2>The pressure dosing ladder</h2>
+      <p>You are not training yourself to feel no nerves. You are training yourself to run your routine while the nerves are present. Add pressure like weight on a lift: in steps, then recover, then a little more.</p>
+    </div>
+    <div class="grid cols-2">
+      <div>
+        <div class="ladder">
+          <div class="rung"><b>1</b><span><b>A tiny consequence.</b> One push-up for a miss.</span></div>
+          <div class="rung"><b>2</b><span><b>Restart on a miss.</b> Re-rack and start the run over.</span></div>
+          <div class="rung"><b>3</b><span><b>Add eyes.</b> Film it, or have two league mates stand and watch in silence.</span></div>
+          <div class="rung"><b>4</b><span><b>Add meaning.</b> Frame the shot as the deciding ball of the league final, then play it.</span></div>
+          <div class="rung"><b>5</b><span><b>Stack them.</b> Consequence, camera and image together, as in the One-Ball Final.</span></div>
+        </div>
+        <p class="note" style="margin-top:14px"><b>The rule.</b> When a stake stops producing any nerves, that is your signal to climb a rung. The rung numbers are this site's way of laying out the book's examples in order.</p>
+        <div class="panel" style="margin-top:14px">
+          <label for="rung-sel" class="kicker">The rung I am working on</label><br>
+          <select id="rung-sel" style="margin-top:8px"><option value="">Not chosen yet</option><option value="1">Rung 1: a tiny consequence</option><option value="2">Rung 2: restart on a miss</option><option value="3">Rung 3: add eyes</option><option value="4">Rung 4: add meaning</option><option value="5">Rung 5: stack them</option></select>
+          <p class="muted" style="font-size:.88rem;margin-top:8px">Saved only on this device, so you can pick up where you left off.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Thirty second shot clock</h3>
+        <p>Week three of the book's four week curriculum. Indecision is anxiety dressed up as consideration.</p>
+        <div class="clock" style="margin-top:12px">
+          <div class="clock-face tab-num" id="clock-face" aria-live="polite">30</div>
+          <div class="cta">
+            <button class="btn" type="button" id="clock-start">Start shot</button>
+            <button class="btn line" type="button" id="clock-reset">Reset</button>
+          </div>
+        </div>
+        <h3 style="margin-top:22px">Two piles for every miss</h3>
+        <p>From Thorsten Hohmann's own notebook. Nerves, a tough shot, being outplayed: acceptable. Rushing, taking a shot for granted, sloppy position: not acceptable. The first pile shrinks as you climb the ladder. The second shrinks the moment you decide it is not acceptable.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px">The full Pressure Training Kit is in the <button class="drill-link" data-filter="Pressure">drill library under Pressure</button>.</p>
+    <div class="mynotes-slot" data-notes="pressure" data-label="My notes on pressure"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>Forgive yourself for nerves.</p><small>A world champion forgives himself for nerves and refuses to forgive himself for inattention. Most players do it the other way around.</small></blockquote></div>
+
+<!-- SLUMP -->
+<section id="slump">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station seven</p>
+      <h2>Slump check</h2>
+      <p>A slump is not who you are. Players misdiagnose themselves in predictable ways, so pick what you are telling yourself and see what a coach would check first. These lists are built by the book from each instructor's ideas, not quoted from them.</p>
+    </div>
+    <div class="panel" style="max-width:820px">
+      <label for="slump-select" class="kicker">What are you telling yourself?</label><br>
+      <select id="slump-select" style="margin-top:8px"></select>
+      <div class="check-out" id="slump-out" aria-live="polite"></div>
+    </div>
+    <div class="mynotes-slot" data-notes="slump" data-label="My notes on my slump"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>A session that nobody sees is still a session.</p><small>Private progress counts.</small></blockquote></div>
+
+<!-- YOUR TURN -->
+<section id="yourturn">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Station eight</p>
+      <h2>Your Turn</h2>
+      <p>The reflection pages from the book, one at a time. Be honest here. Nobody else reads it.</p>
+    </div>
+    <div class="panel" style="max-width:820px">
+      <p class="eyebrow" id="prompt-src"></p>
+      <p class="prompt" id="prompt-text" style="margin-top:6px"></p>
+      <label for="prompt-notes" class="muted" style="display:block;margin-top:16px">Your answer (saved only on this device)</label>
+      <textarea id="prompt-notes" style="margin-top:6px"></textarea>
+      <div class="cta" style="margin-top:12px">
+        <button class="btn line" type="button" id="prompt-prev">Previous prompt</button>
+        <button class="btn" type="button" id="prompt-next">Next prompt</button>
+        <span class="muted tab-num" id="prompt-pos" style="align-self:center"></span>
+      </div>
+    </div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section id="coaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Work together</p>
+      <h2>Want someone in your corner?</h2>
+      <p>Everything on this page works on your own. Some players do better with another person walking through it with them. If that is you, I would be glad to help.</p>
+    </div>
+    <div class="panel coach">
+      <h3>The 80% Reset</h3>
+      <ul class="plain">
+        <li>Four sessions of 45 minutes each, on Zoom.</li>
+        <li>Evenings and weekends.</li>
+        <li>We look at what happens to you when the match gets tight, and build a routine and a practice plan that fit you.</li>
+        <li>Between sessions you work through the Your Turn pages from the book, so every session starts from your own answers.</li>
+      </ul>
+      <p class="soon">Coming soon</p>
+      <p class="fine">I am a pool mental game coach, not a psychologist or therapist. This is coaching for your game, not treatment. Christian Lawson</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>Celebrate the progress quietly and honestly, because it is real.</p><small>Then come back and do it again.</small></blockquote></div>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="wrap">
+    <div class="booknote">
+      <h3>The book behind this site</h3>
+      <p>Every drill here is explained in full in Pool: The Mental Game Is 80% by Christian Lawson, with the stories and the science behind it. Foreword by Jennifer Barretta. Endorsed by Dr. Dave and Dr. Cue.</p>
+      <p class="booklinks">Paperback: <a href="https://www.amazon.com/dp/B0HP5HDW14" target="_blank" rel="noopener">Amazon</a>. Ebook: <a href="https://www.amazon.com/dp/B0HP3XSY9C" target="_blank" rel="noopener">Kindle</a>, <a href="https://books.apple.com/us/book/pool-the-mental-game-is-80/id6822170641" target="_blank" rel="noopener">Apple Books</a>, <a href="https://play.google.com/store/books/details?id=Ia8dEgAAQBAJ" target="_blank" rel="noopener">Google Play</a>. Audiobook: <a href="https://play.google.com/store/audiobooks/details?id=AQAAAEBGEVRRAM" target="_blank" rel="noopener">Google Play</a>, <a href="https://open.spotify.com/show/1127j9TuRnIFEQhqNzIr9E" target="_blank" rel="noopener">Spotify</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <p><b>Credits, as the book gives them.</b> Instructor ideas from Thorsten Hohmann, Mark Finkelstein, Larry Nicholson, Bob Jewett, Michael Yednak, Zion Zvi and Jennifer Barretta. The five practice mistakes follow Bryan Mitchell's lesson for FXBilliards. Where the book built a drill on an instructor's principles, the drill is the book's own and is credited that way here.</p>
+    <p>The Before the match, after a loss section draws on published research, credited where it appears. Drill groupings by Fargo level are a suggested plan, not a claim from the book.</p>
+    <p><b>Your privacy.</b> Ticks, numbers and notes on this page are saved only in your own browser on this device. This site has no sign up, no tracking and no server that receives what you write. Clearing your browser data, or the Clear button under My progress, removes them.</p>
+    <p>This site is for education and personal development. It is not a substitute for professional psychological, medical or nutritional advice.</p>
+    <p>Pool: The Mental Game Is 80%. Copyright 2026 Christian Lawson.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+let canSave=true;
+try{const t="ptr-test";localStorage.setItem(t,"1");localStorage.removeItem(t)}catch(e){canSave=false}
+let progTimer=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}clearTimeout(progTimer);progTimer=setTimeout(()=>{try{renderProgress()}catch(e){}},250)}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- DRILLS ---------- */
+const F="Built on Mark Finkelstein's principles", N="Built on Larry Nicholson's principles", H="Built on Thorsten Hohmann's teaching", YZ="Built on the coaching of Michael Yednak and Zion Zvi", B="From the book", FX="From the book, following Bryan Mitchell's five practice mistakes (FXBilliards)", MM="From the book's Mind Game Matrix";
+const D=[
+// Stroke and Routine
+{id:"feet-only",n:"Feet Only",c:"Stroke and Routine",l:[300],s:F,p:"Make the starting position identical every time.",h:["Place a cue ball and one object ball straight in to a corner. Stand behind the shot, pick your reference, toe or ball of the foot, and walk into the stance.","Stand back up. Walk in again. Twenty times without shooting. Each time, glance down and check whether your feet landed where they landed last time.","Then shoot ten shots with the same approach. It is the most boring drill in the book, which is exactly why it works."]},
+{id:"standing-decision",n:"The Standing Decision",c:"Stroke and Routine",l:[300,400],s:F,p:"Separate deciding from getting down.",h:["Three balls on the table, a runout of three.","Before each shot, standing, say out loud: shot, cue ball destination, speed, spin. Trace both routes with your eyes, cue ball first, then object ball to the pocket.","Then get down. If any part of the decision changes on the way down, stand up. The measure is whether you got down with nothing left to decide."]},
+{id:"six-steps",n:"Stop, Settle, Draw, Pause, Deliver, Stay",c:"Stroke and Routine",l:[300],s:F,p:"Install a sequence you can inspect.",h:["One straight shot, medium distance. Name the six steps out loud as you perform them for the first five shots.","Then stop saying them and keep doing them for ten more.","Shoot five more and, after each, report which step you skipped or rushed. If you cannot report, you had a habit, not a sequence."]},
+{id:"holding-hand",n:"The Holding Hand",c:"Stroke and Routine",l:[300],s:F,p:"Replace the grip with the cradle.",h:["Set any easy shot. Open the fingers of your back hand so the cue rests in the cradle with almost no closure.","Shoot ten shots holding the cue as lightly as it can be held without dropping it.","Then ten at your normal pressure. Most players discover their normal is a clench they never noticed."]},
+{id:"get-set",n:"The Get Set Backswing",c:"Stroke and Routine",l:[300,400],s:N,p:"Separate the backswing from the forward stroke, so the transition stops being a snap.",h:["Object ball on the spot, cue ball a diamond and a half away, straight in to a corner.","On the real stroke, draw back and stop. Hold two full seconds. Then deliver. Ten repetitions, ignoring the pocket.","Shorten the hold to one second for ten more, then to a natural settle. Ten minutes. Success is feeling the transition, not balls made."]},
+{id:"freeze",n:"The Freeze",c:"Stroke and Routine",l:[300],s:N,p:"Stay down long enough to collect data instead of watching the ball.",h:["Shoot, and do not move your head, bridge hand or grip until every ball has stopped.","While frozen, answer silently: where did the tip finish, was the delivery one smooth motion, did the cue ball do what you intended.","Only then stand up. Miss or make does not matter for this drill."]},
+{id:"cue-ball-away",n:"Take the Cue Ball Away",c:"Stroke and Routine",l:[400],s:N,p:"Strip the outcome signal from stroke work.",h:["Put the cue ball in your pocket and use a striped ball in its place.","Shoot straight shots with your full match routine, then do your backswing and freeze work with the striped ball for the rest of the session.","Run it for a week and decide from what you see, not from what you assume."]},
+{id:"chalk-mark",n:"The Chalk Mark Follow-Through",c:"Stroke and Routine",l:[400],s:N,p:"Replace a prohibition with a target on the draw stroke.",h:["Object ball a foot from the pocket, cue ball two feet behind it, straight in.","Put a small chalk mark on the cloth roughly six inches past the cue ball, on the line of the shot.","Your only instruction: finish the tip over the mark. Not \"do not jerk.\" Adjust the distance until it produces a smooth stroke for you."]},
+{id:"sneak-in",n:"Sneak In",c:"Stroke and Routine",l:[400],s:N,p:"Slow the descent into the shot.",h:["Decide standing behind the shot, then approach the cue ball as if it is asleep.","Lower into the stance twice as slow as feels normal. Place the tip at the contact point and hold it there for a breath before any practice stroke.","Ten like this, then ten at normal speed. Feel the difference in your shoulders."]},
+{id:"five-minute",n:"The Five Minute Warm-Up",c:"Stroke and Routine",l:[300,400,500],s:N,p:"Arrive at a match settled rather than tested.",h:["Set a timer for five minutes. One ball, one pocket, straight in.","Run the full process on every shot: decide, approach, check the line, smooth backswing, finish, freeze, assess. No racking, no breaking, no hard shots.","When the timer goes, walk away. Practice it in practice, so on match day it is familiar."]},
+{id:"tape-line",n:"The Tape Line",c:"Stroke and Routine",l:[300,400],s:N,p:"Stroke work without a table.",h:["Painter's tape on the kitchen table, with a straight line drawn down it with a ruler.","Get into your stance with the cue over the line and stroke slowly, watching the tip. Ten strokes, then rest.","Does the tip travel down the line or wander? Wandering is information, not a diagnosis. Five minutes a night on nights you cannot get to the hall."]},
+{id:"vision-center",n:"Find Your Vision Center",c:"Stroke and Routine",l:[300],s:H,p:"Replace a guess about where to stand with a confirmed answer.",h:["Line up three balls in a straight row. Crouch low behind the rail and move side to side until all three balls resolve into one overlapping line.","Mark that spot with a coin or a small piece of tape on the floor.","Repeat on three different lines at different angles, and notice whether your natural standing spot was close or well off."]},
+{id:"ordered-stance",n:"The Stance Built in Order",c:"Stroke and Routine",l:[300],s:H,p:"Catch a flawed stance early instead of guessing at a full rebuild later.",h:["For ten shots in a row, build your stance in strict sequence.","Right foot down first, on the line of the shot. Left foot second, for balance. Bridge hand third. Elbow checked last.","Do not let any step happen out of order, even if it feels slower than normal."]},
+{id:"three-looks",n:"The Three Looks In Order",c:"Stroke and Routine",l:[300,400],s:H,p:"Train the eyes to complete all three stops.",h:["For an entire session, say the three looks quietly as you make them: tip, contact point, pocket.","Do it on every shot, including easy ones you would normally rush.","The pocket look is the one most players drop first under pressure."]},
+{id:"stop-shot",n:"Stop Shot Baseline",c:"Stroke and Routine",l:[300],s:B,p:"Find out whether your stroke is straight. The stop shot does not lie.",h:["Shoot fifty straight-in stop shots with center ball and count how many stop completely dead.","Write that number down. It is your baseline.","If the cue ball keeps drifting the same way and your stroke feels clean, the book tells Dr. Dave Alciatore's story: try moving your head half an inch each way and shoot again."]},
+{id:"tempo",n:"Tempo Consistency",c:"Stroke and Routine",l:[300],s:B,p:"Build the internal rhythm that makes your routine repeatable.",h:["For a full practice session, take exactly three practice strokes before every shot.","No more. No less. Three."]},
+{id:"mirror-check",n:"The Mirror Check",c:"Stroke and Routine",l:[300],s:B,p:"Let a mirror tell you what feel cannot.",h:["Stand in your full stroke position in front of a mirror.","Is your head centered above the cue? Is your elbow directly below your shoulder? Is your bridge hand at the right distance?"]},
+{id:"breath-drill",n:"The Breath Drill",c:"Stroke and Routine",l:[300,400],s:B,p:"Weld the breath to the routine so it fires under pressure without asking.",h:["Set up any easy shot. Before you get down, run your full breathing cycle, and only then take your stance.","Shoot. Reset. Twenty shots.","If you only breathe deliberately when already nervous, you are learning it at the worst possible time."]},
+{id:"bridge-drill",n:"The Bridge Drill",c:"Stroke and Routine",l:[300],s:B,p:"Check the bridge you never look at.",h:["Set fifteen balls anywhere and shoot each one.","Before every shot build your bridge on purpose: hand flat, fingers spread, thumb and pointer forming a channel, closed if the shot wants a firmer guide.","Hold it. Feel it. Then stroke. A bridge that wanders is a stroke that wanders. Thorsten Hohmann, with three world titles, still gets his corrected."]},
+// Speed and Position
+{id:"compass",n:"The Speed Control Compass",c:"Speed and Position",l:[300,400],s:B,p:"Stop the cue ball inside a target, not near it.",h:["Cue ball at the center of the table. Three ball-sized target zones at three, six and nine feet from center.","Send the cue ball to each zone and stop it inside. Deliver the tip, do not hit the ball.","Standard: eight of ten stops in the zone before advancing to the next distance."]},
+{id:"speed-lock",n:"The Speed-Lock Drill",c:"Speed and Position",l:[400,500],s:B,p:"Speed control that separates position play from positional luck.",h:["Mark four diamonds on the long rail. Strike the cue ball from the head string.","Stop it exactly abreast of each diamond in sequence, speed only, no spin.","Pass standard: four of four, twice in a row."]},
+{id:"target-zones",n:"Target Zones",c:"Speed and Position",l:[400],s:B,p:"Remove \"good enough\" from your vocabulary.",h:["Three small target zones about the size of a ball, in a straight line. Object ball set for a standard cut.","Pocket the ball and land the cue ball on a different target each attempt.","Hit the same target with different spin and speed combinations to build a library of cause and effect."]},
+{id:"ladder-flow",n:"The Ladder Drill: Positional Flow",c:"Speed and Position",l:[400],s:B,p:"Plan ahead while you execute.",h:["Five balls across the width of the table, one diamond apart.","Pocket them in sequence into the same corner pocket. After each shot the cue ball must leave a natural angle on the next ball.","Too far or too short and the next angle dies. No setting up each shot artificially."]},
+{id:"line-up",n:"The Line-Up Drill",c:"Speed and Position",l:[300,400],s:B,p:"Build the cue ball discipline that makes runouts possible, not occasional.",h:["Ten balls down the center of the table. Pocket them in sequence.","If you miss, start over. No exceptions."]},
+{id:"three-rail",n:"The Three-Rail Position Drill",c:"Speed and Position",l:[500],s:B,p:"Trust the geometry of the table.",h:["Object ball near a corner pocket, cue ball at the diagonally opposite corner.","Pocket the object ball and send the cue ball three rails back toward where it started.","It takes running English, precise speed and trust. The rails stop being boundaries and become tools."]},
+{id:"angle-sniper",n:"The Angle Sniper",c:"Speed and Position",l:[400,500],s:B,p:"Kill the habit of getting comfortable with one angle.",h:["Object ball one diamond from a side pocket. Move the cue ball to a new position for every shot.","You cannot miss more than two in a row. Three misses in a row and you restart the fifty ball sequence."]},
+{id:"pendulum",n:"The 3-Ball Pendulum",c:"Speed and Position",l:[300,400],s:B,p:"Rhythm: the same tempo, stroke and trust three times in a row.",h:["Three balls in a line, two inches apart, aligned with a corner pocket.","Pocket all three in one continuous rhythm without pausing between shots.","Ten consecutive completions."]},
+{id:"ghost-ball",n:"Ghost-Ball Visualization",c:"Speed and Position",l:[400,500],s:B,p:"Train the trust that makes everything else possible.",h:["Object ball set for a 45 degree cut. No physical aim point.","Close your eyes for three seconds and see the ghost ball at the exact contact point. Open your eyes and shoot immediately.","Target: fifteen of twenty."]},
+{id:"hangers",n:"Hanger Shots",c:"Speed and Position",l:[400],s:B,p:"Treat a ball in the jaws as a position drill, not a free point.",h:["Set balls hanging in the pocket and approach them from several angles.","Experiment with spin and speed to control exactly where the cue ball ends up.","Give every hanger the full routine. The moment a shot convinces you it cannot be missed is the moment it becomes missable."]},
+// Safety and Break
+{id:"safety-drill",n:"The Safety Drill",c:"Safety and Break",l:[400,500],s:B,p:"Feel a safety as a weapon, not a failure.",h:["Rack nine balls and break. Play the rack without trying to make a single ball. Every shot is a safety.","Your only goal is to leave the cue ball where the next shot is hard or impossible.","Ten racks. The book notes that Jennifer Barretta counts safety and position play among the skills she stresses most."]},
+{id:"break-drill",n:"The Break Drill",c:"Safety and Break",l:[400,500],s:"From the book, inspired by Jennifer Barretta's year of working on her break",p:"Practice the one shot you get every single rack.",h:["Rack and break, twenty times, tracking one thing each session.","Where did the cue ball stop? How many balls dropped? Did the head ball go where you sent it? Write it down.","Twenty tracked breaks a week will change your results faster than a hundred practice cut shots."]},
+{id:"safety-escape",n:"The Safety Escape",c:"Safety and Break",l:[500],s:B,p:"Psychological warfare practiced as a technical drill.",h:["A cluster of balls in the center of the table. Cue ball and object ball at opposite ends.","Contact the object ball and leave the cue ball frozen to a rail behind the cluster.","Do not think about mechanics. Think about what you are giving your opponent. Visualize the result before you visualize the stroke."]},
+// Physics
+{id:"fraction-ladder",n:"The Fraction Ladder",c:"Physics",l:[400,500],s:YZ,p:"Replace a memorized fraction with an accurate feel for the angle behind it.",h:["Start with a straight in shot, then move the object ball in small steps to a half ball hit, a quarter ball hit, then thinner.","Before each shot, say the fraction and its approximate angle out loud.","Note whether the cut felt thinner or thicker than the fraction suggested. Repeat across several starting angles."]},
+{id:"stun-distance",n:"The Stun Distance Test",c:"Physics",l:[400],s:YZ,p:"Feel the difference between tip position and impact condition.",h:["Shoot the same straight in stun shot from close, medium and long distance, dead center, same speed.","At longer distances, notice whether the cue ball rolls forward slightly instead of stopping. That is the forward roll the cloth added."]},
+{id:"surviving-backspin",n:"The Surviving Backspin Test",c:"Physics",l:[400,500],s:YZ,p:"Learn how much pace a distance needs to keep draw alive.",h:["Straight in draw shots at three, six and nine feet, same low contact point.","Increase stroke speed as distance increases. Note the minimum speed at each distance that still draws cleanly back."]},
+{id:"mirror-bank",n:"The Mirror Bank",c:"Physics",l:[500],s:YZ,p:"Build a consistent reference to check feel against.",h:["Set up five straight bank shots. For each, reflect the pocket across the cushion and draw a line from the object ball to the reflection. Mark that point.","Shoot using feel alone, without looking at the mark. Compare where you aimed to the mark and adjust your feel over repeated attempts."]},
+{id:"one-variable-bank",n:"The One Variable Bank Test",c:"Physics",l:[500],s:YZ,p:"Turn a banking drill into a diagnosis instead of a score.",h:["Shoot one reproducible bank ten times at a fixed speed, recording short, long or in.","Shoot it ten more at a clearly different speed, changing nothing else.","Decide honestly whether speed was the variable behind your most common miss."]},
+// Practice Design
+{id:"autopsy",n:"The Match Autopsy",c:"Practice Design",l:[300,400,500],s:FX,p:"Find the weakness worth practicing before you start.",h:["After your next three matches, write down every missed shot and every position that left you without a shot. Write the situation, not the stroke.","After three matches, circle whatever appears twice. That is your drill for the next two weeks.","If nothing appears twice, your problem is not a shot, and the rest of the book is where to look."]},
+{id:"the-ladder",n:"The Ladder: Challenge Point",c:"Practice Design",l:[400,500],s:FX,p:"Find the challenge point and stay on it.",h:["Take the shot from your Match Autopsy. Set it where you make roughly five in ten. Making eight or more: lengthen it or shrink the target. Two or fewer: shorten it.","That is your rung. Shoot twenty and record the count.","When you make fourteen or more in twenty on two separate days, move up one rung. Never move up on a single good day."]},
+{id:"fifty-watch",n:"Fifty and Watch",c:"Practice Design",l:[400],s:FX,p:"Give the brain enough repetitions to find the pattern.",h:["From your current rung, shoot fifty.","Every ten, stop and write one word about the misses: thick, thin, short, long, left or right.","If the five words match, you found the fault. If they are all different, the answer is another fifty, not a new drill."]},
+{id:"mixed-set",n:"The Mixed Set",c:"Practice Design",l:[500],s:FX,p:"Graduate a drill from blocked to mixed so it holds up on match night.",h:["Once you make fourteen in twenty on the Ladder, take that shot and two other shots you already own.","Write the three on slips of paper and draw. Twenty-one shots, seven of each, never knowing which is next.","Your count will drop at first. Within a week or two it recovers."]},
+{id:"written-purpose",n:"The Written Purpose",c:"Practice Design",l:[300,400,500],s:FX,p:"Stop the drift, so the session you intended is the session you had.",h:["Before the first ball, write one line: what you are working on, how many, how long.","Put the notebook on the rail. When you catch yourself setting up a shot that is not on the page, read the line and choose: back to the drill, or declare the practice over and play for fun. Both are allowed. Pretending is not."]},
+{id:"progressive",n:"Progressive Distance",c:"Practice Design",l:[400,500],s:"Progressive practice comes from Bob Jewett. This version is built on Mark Finkelstein's principles.",p:"Find where your shot stops being reliable, and use it.",h:["Object ball near a corner pocket, cue ball straight in at a short distance.","Make it, move the cue ball one diamond further. Miss it, move it half a diamond closer. Twenty shots.","Write down where you finished. That is your reliable range today. In a match, a shot beyond it is your signal to play safe, early and without regret."]},
+{id:"eighty",n:"Eighty Percent",c:"Practice Design",l:[400],s:F,p:"Calibrate difficulty instead of choosing it for show.",h:["Pick any drill you already use. Run it ten times and count.","Nine or ten: make it harder. Five or fewer: make it easier.","Adjust until you land between seven and nine out of ten, and practice it there."]},
+{id:"no-chalk",n:"No Chalk",c:"Practice Design",l:[400],s:F,p:"Discover the routes you never take.",h:["In practice only, never league. Wipe the tip and play a rack of nine ball without chalking.","Anything off center is a miscue waiting to happen, so you will look for center ball routes and shorter paths.","Three racks this way, then chalk up for three more and notice how many conservative routes you keep."]},
+{id:"error-log",n:"The Unforced Error Log",c:"Practice Design",l:[400,500],s:H,p:"Separate a forgivable miss under real difficulty from a careless one.",h:["For five full sessions, keep a two column list of every miss.","Column one: misses under genuine difficulty. Column two: shots you know you should have made, where attention dropped.","Count both columns after five sessions. Most players are surprised how large the second column is."]},
+{id:"data-driven",n:"The Data-Driven Practice",c:"Practice Design",l:[400],s:B,p:"Replace \"I feel like I struggle with this\" with something you can fix.",h:["Pick the shot type you most often avoid. Fifty repetitions.","Track every miss by type: too thick, too thin, wrong speed, wrong spin.","Do not judge and do not fix yet. Just observe."]},
+// Pressure
+{id:"one-ball-final",n:"The One-Ball Final",c:"Pressure",l:[500],s:B,p:"Measure the exact cost of your nerves.",h:["Set up a single makeable shot. Shoot it twenty times in a neutral frame.","Then twenty more framed as the case game of the championship, with a consequence attached and your full regulation routine before every shot.","Compare the make rates. Watching that gap shrink over weeks is watching your mental game improve."]},
+{id:"consequence-ghost",n:"The Consequence Ghost",c:"Pressure",l:[500],s:B,p:"Sustained must-win pressure from the first shot.",h:["Play the ghost, the opponent who never misses, but start down zero to four in a race to five.","Every rack is must-win from the break. Put a real forfeit on the session."]},
+{id:"filmed-money",n:"Filmed Money Balls",c:"Pressure",l:[500],s:B,p:"Stroke integrity on the shots that decide games.",h:["Set up only game-deciding shots: the long straight-in money ball, the thin cut to win the set, the pressure safety.","Record yourself. The camera supplies the self-focus, and the footage is honest review."]},
+{id:"escalating",n:"The Escalating Stakes Match",c:"Pressure",l:[500],s:B,p:"Composure as pressure peaks late.",h:["Play a practice race and raise the forfeit one notch every rack.","It trains the exact place pressure peaks in a real match, the closing games."]},
+{id:"gauntlet",n:"The No-Miss Gauntlet",c:"Pressure",l:[500],s:B,p:"Keep stroking freely when you have something to protect.",h:["Set a target run, a number of balls or a full rack. Miss anywhere and start the whole thing over.","The investment builds as you near the finish, the same tightening that strikes on the money ball."]},
+{id:"last-ball",n:"The Last Ball Is Not the Last Ball",c:"Pressure",l:[500],s:B,p:"Take the meaning away from the final ball.",h:["Eight ball players: run the five through the nine as your finish. Nine ball players: run the six through the ten.","Better still, spend real time on straight pool, where the rack never truly ends."]},
+{id:"shot-clock",n:"The Shot Clock",c:"Pressure",l:[400,500],s:B,p:"Trust your first read of the table.",h:["Thirty seconds per shot, maximum. Use the clock in the Pressure station on this page.","Indecision is not careful thinking. It is anxiety dressed up as consideration."]},
+{id:"playing-ghost",n:"Playing the Ghost",c:"Pressure",l:[400,500],s:"From the book's list of famous drills",p:"The purest pressure simulator in pool.",h:["Rack fifteen balls, break, take ball in hand, and try to run them in rotation.","Miss once and the Ghost wins the rack. The Ghost never misses and never gets tired."]},
+// Mental
+{id:"no-sight",n:"No-Sight Execution",c:"Mental",l:[400,500],s:MM+", assigned to the Architect",p:"Inhibit overanalysis.",h:["Line up a routine shot and settle into your stance.","Close your eyes completely and execute the stroke on spatial memory alone.","It teaches that your body knows where the ball is going without the mind narrating every inch."]},
+{id:"three-second",n:"The 3-Second Tempo",c:"Mental",l:[400,500],s:MM+", assigned to the Artist",p:"Preserve subconscious flow.",h:["Once your bridge hand touches the cloth, you must stroke within three seconds.","Pair it with the cue \"See it, feel it, send it\" on your count, not your opponent's."]},
+{id:"autonomic-reset",n:"Autonomic Reset",c:"Mental",l:[400,500],s:MM+", assigned to the Warrior",p:"Suppress the adrenaline before it reaches the stroke.",h:["Practice the 4-7-8 breath before every single shot in a rack: inhale four seconds, hold seven, exhale eight.","The long exhale is the key. It is a manual brake on the adrenaline dump."]},
+{id:"velocity-grid",n:"Target Velocity Grid",c:"Mental",l:[400,500],s:MM+", assigned to the Grind",p:"Enforce acceleration.",h:["Run standard draw and stop shots with one rule: stroke dynamically through the ball into the target zone without ever decelerating.","It retrains the body to pair pressure with commitment, not contraction. Mantra: \"Trust the table you built.\""]},
+{id:"inner-game",n:"The Inner Game Trust Drill",c:"Mental",l:[300,400],s:B,p:"Give the analytical mind a harmless job.",h:["Set up a series of standard shots.","During each stroke, put your whole awareness on the sensation of the tip meeting the cue ball. The vibration. The sound. Not the pocket."]},
+{id:"notebook",n:"The Self-Talk Notebook",c:"Mental",l:[300,400,500],s:"Mark Finkelstein's idea, as the book tells it",p:"Hear how brutal the inner voice is.",h:["For one week, every time you miss, write down the exact words you said to yourself. Not a summary. The words.","At the end of the week, read the list and imagine saying each line to another person.","Then write what you would say to a friend at the table, and use that instead. \"I rushed the stroke\" names a behavior. \"I am an idiot\" explains nothing."]},
+{id:"chair",n:"The Chair",c:"Mental",l:[300,400,500],s:F,p:"Keep the match while you are not shooting.",h:["Play a set against anyone. Every time you sit down, find three things before you stand up.","How did the last rail shot roll? Which pocket has the opponent avoided? What did the table do on the last soft shot?"]},
+{id:"lead-log",n:"The Lead Log",c:"Mental",l:[500],s:B,p:"Find out whether you play differently when ahead.",h:["For your next ten matches, every time you notice you are ahead, write the score, what you felt in your body in the next minute, and what you did on the next three shots.","Read the ten entries together afterward. Look at tempo, shot choice and attention."]},
+{id:"sitting-lead",n:"Sitting in the Lead",c:"Mental",l:[500],s:B,p:"Practice being safely ahead.",h:["Start every game from four to one in your favor in a race to five.","Your only job is to close it out with the correct, high percentage shot every time. Notice the urge to speed up or try something clever, name it silently, and play the simple shot anyway.","Twenty of these games over two weeks."]},
+{id:"boring-ladder",n:"The Boring Shot Ladder",c:"Mental",l:[500],s:B,p:"Choose the calm option on demand.",h:["Set up ten shots where an easy shot with simple position sits alongside a harder, more exciting option.","Play the boring shot ten times in a row. Then again with a partner watching. Then in a real match, and keep count."]},
+{id:"quiet-room",n:"The Quiet Room",c:"Mental",l:[400,500],s:B,p:"Teach your body that calm is survivable.",h:["Three times a week, ten minutes alone in the quietest conditions you can find. No music, no phone, no stakes. Simple shots only.","When restlessness arrives, do not add anything. Breathe slowly and let it pass."]},
+{id:"visualization",n:"The Visualization Routine",c:"Mental",l:[300,400,500],s:B,p:"Rehearse the recovery, which is where matches are won.",h:["Ten minutes before a session. Three minutes on sensory detail: the room, the cloth, the weight of the cue.","Four minutes on perfect execution of your hardest shots, first person, full detail.","Three minutes seeing yourself miss, feeling it briefly, then resetting, breathing and returning composed."]}
+];
+const TEAM=[
+{id:"t-two-answers",n:"Same Position, Two Answers",c:"Team",p:"See how another player thinks without anyone being told what to do.",h:["Set up one position with a clear next ball and two reasonable ways to play it.","Before either of you shoots, each says in one sentence what shot you would play and where the cue ball should finish. Then both play it, resetting between.","Do not argue about who was right. Ten positions is a session."]},
+{id:"t-watch-name",n:"Watch and Name",c:"Team",p:"Feedback on process only, with the outcome removed.",h:["One player shoots ten comfortable shots. The other records three things per shot: did they pick a target before getting down, did they settle, did they commit or steer.","Pots are not recorded. Swap, then compare sheets."]},
+{id:"t-combined",n:"The Combined Target",c:"Team",p:"Make success shared, so nobody competes against their partner.",h:["Set a shared target, for example twenty balls potted between you, or six stop shots in a row as a pair.","Alternate attempts. When one misses, the other picks up the count. The only score is the shared one."]},
+{id:"t-watched",n:"The Watched Shot",c:"Team",p:"Practice being watched, on purpose, with a safe audience.",h:["One player sets an easy shot. The other stands where an opponent would stand and watches in silence. Ten shots.","The shooter says out loud what changed when watched: tempo, breathing, the thought before the stroke. Swap.","The fastest way two teammates learn what each other looks like when nervous."]},
+{id:"t-five-second",n:"The Five Second Runout",c:"Team",p:"Quick agreement, the skill a captain and shooter use every time.",h:["Break a rack open and alternate shots through it.","The shooter names shot and position in five seconds. The partner says agree or disagree in one word. If disagree, the partner names their shot in five seconds, and the shooter picks one.","No discussion until the rack is done, then two minutes only on the disagreements."]},
+{id:"t-scotch",n:"Scotch Doubles, Position Only",c:"Team",p:"Think about the next player instead of yourself.",h:["Play scotch doubles, alternating every shot.","Before each shot, call where the cue ball will finish for your partner, not the pocket. A pot with bad position for the next player counts as a miss."]},
+{id:"t-losing",n:"Losing Practice",c:"Team",p:"Rehearse losing to someone you will see next week.",h:["Play a race to three.","The loser says one true, specific thing the winner did well. The winner names one decision they would change even though they won."]},
+{id:"t-silent",n:"The Silent Game",c:"Team",p:"Find out how much of your talking at the table is useful.",h:["Play one full game without a word, no commentary, no coaching, no reaction to a miss.","Afterward, each names the two moments they most wanted to say something and what it would have been."]}
+];
+
+/* ---------- DONE TICKS AND DRILL NOTES ---------- */
+const doneMap=()=>store.get("ptr-done",{});
+const dnoteMap=()=>store.get("ptr-dnotes",{});
+function doneDate(v){if(!v||v===true)return "";const p=String(v).split("-");return p.length===3?" on "+(+p[1])+"/"+(+p[2]):""}
+
+const CATS=["All","Stroke and Routine","Speed and Position","Safety and Break","Physics","Practice Design","Pressure","Mental"];
+const LVLS=["All levels","300","400","500"];
+let catSel="Stroke and Routine", lvlSel="300", q="";
+function cardHTML(d,withLevels){
+  const lv=withLevels&&d.l?d.l.map(x=>`<span class="tag lv">${x}</span>`).join(""):"";
+  const dn=doneMap()[d.id], note=dnoteMap()[d.id]||"";
+  return `<details class="card${dn?" is-done":""}" id="d-${d.id}"><summary><div class="card-title"><h4>${esc(d.n)}</h4></div><div class="tags"><span class="tag">${esc(d.c)}</span>${lv}<span class="tag donetag" ${dn?"":"hidden"}>Done${esc(doneDate(dn))}</span><span class="has-note" ${note.trim()?"":"hidden"}>My note</span></div><p class="purpose">${esc(d.p)}</p><span class="more">How to run it</span></summary><div class="how">${d.h.map(x=>`<p>${esc(x)}</p>`).join("")}${d.s?`<p class="credit"><b>${esc(d.s)}.</b></p>`:""}<label class="done-row"><input type="checkbox" data-done="${d.id}" ${dn?"checked":""}>I have run this one</label><label class="muted" style="font-size:.88rem" for="dn-${d.id}">My notes on this one (only on this device)</label><textarea class="dnote" id="dn-${d.id}" data-dnote="${d.id}" placeholder="How did it go? Your number, what you noticed, what to try next time.">${esc(note)}</textarea></div></details>`;
+}
+function renderFilters(){
+  $("#cat-filters").innerHTML=CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===catSel}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#lvl-filters").innerHTML=LVLS.map(c=>`<button class="chip" type="button" aria-pressed="${c===lvlSel}" data-lvl="${esc(c)}">${c==="All levels"?c:c+" Fargo"}</button>`).join("");
+}
+function renderDrills(){
+  const ql=q.trim().toLowerCase();
+  const list=D.filter(d=>(catSel==="All"||d.c===catSel)&&(lvlSel==="All levels"||d.l.includes(+lvlSel))&&(!ql||(d.n+" "+d.p+" "+d.h.join(" ")+" "+d.s+" "+d.c).toLowerCase().includes(ql)));
+  $("#drill-cards").innerHTML=list.map(d=>cardHTML(d,true)).join("")||`<p class="muted">No drills match. Try another word or clear the filters.</p>`;
+  const dm=doneMap(),nd=list.filter(d=>dm[d.id]).length;
+  $("#drill-count").textContent=list.length+" of "+D.length+" drills shown. You have run "+nd+" of these.";
+}
+function renderTeam(){$("#team-cards").innerHTML=TEAM.map(d=>cardHTML(d,false)).join("")}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-cat]"); if(c){catSel=c.dataset.cat;renderFilters();renderDrills();return}
+  const l=e.target.closest("[data-lvl]"); if(l){lvlSel=l.dataset.lvl;renderFilters();renderDrills();return}
+  const f=e.target.closest("[data-filter]"); if(f){catSel=f.dataset.filter;lvlSel="All levels";q="";$("#drill-search").value="";renderFilters();renderDrills();$("#drills").scrollIntoView();return}
+  const o=e.target.closest("[data-open]"); if(o){openDrill(o.dataset.open);return}
+});
+document.addEventListener("change",e=>{
+  const id=e.target.dataset&&e.target.dataset.done; if(!id)return;
+  const m=doneMap(); if(e.target.checked){const t=new Date();m[id]=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}else delete m[id]; store.set("ptr-done",m);
+  const card=e.target.closest("details.card"); if(card){card.classList.toggle("is-done",e.target.checked);const tg=card.querySelector(".donetag");if(tg){tg.hidden=!e.target.checked;tg.textContent="Done"+doneDate(m[id])}}
+  if(!id.startsWith("t-")){const dm=m;const shown=[...document.querySelectorAll("#drill-cards details.card")].map(x=>x.id.slice(2));$("#drill-count").textContent=shown.length+" of "+D.length+" drills shown. You have run "+shown.filter(x=>dm[x]).length+" of these."}
+});
+document.addEventListener("input",e=>{
+  const id=e.target.dataset&&e.target.dataset.dnote; if(!id)return;
+  const m=dnoteMap(); const v=e.target.value; if(v.trim())m[id]=v;else delete m[id]; store.set("ptr-dnotes",m);
+  const card=e.target.closest("details.card"); if(card){const hn=card.querySelector(".has-note");if(hn)hn.hidden=!v.trim()}
+});
+$("#drill-search").addEventListener("input",e=>{q=e.target.value;renderDrills()});
+function openDrill(id){
+  if(id.startsWith("t-")){const el=document.getElementById("d-"+id);if(el){el.open=true;el.scrollIntoView({block:"center"})}return}
+  catSel="All";lvlSel="All levels";q="";$("#drill-search").value="";renderFilters();renderDrills();
+  const el=document.getElementById("d-"+id); if(!el)return; el.open=true; el.scrollIntoView({block:"center"}); const s=el.querySelector("summary"); if(s)s.focus({preventScroll:true});
+}
+renderTeam();
+
+/* ---------- SECTION NOTES ---------- */
+document.querySelectorAll(".mynotes-slot").forEach(slot=>{
+  const k=slot.dataset.notes, label=slot.dataset.label||"My notes", all=store.get("ptr-secnotes",{}), v=all[k]||"";
+  const d=document.createElement("details");d.className="panel mynotes";d.id="notes-"+k;
+  d.innerHTML=`<summary>${esc(label)} <span class="has-note" ${v.trim()?"":"hidden"}>Has notes</span></summary><textarea style="margin-top:12px" aria-label="${esc(label)}" placeholder="Write anything you want to remember. Only you see this.">${esc(v)}</textarea><p class="hint">Saved as you type, only on this device.</p>`;
+  slot.replaceWith(d);
+  const ta=d.querySelector("textarea"),hn=d.querySelector(".has-note");
+  ta.addEventListener("input",()=>{const a=store.get("ptr-secnotes",{});if(ta.value.trim())a[k]=ta.value;else delete a[k];store.set("ptr-secnotes",a);hn.hidden=!ta.value.trim()});
+});
+
+/* ---------- PLANS ---------- */
+const name=id=>{const d=D.find(x=>x.id===id);return d?d.n:id};
+const L=id=>`<button class="drill-link" type="button" data-open="${id}">${esc(name(id))}</button>`;
+const PLANS={
+"300":{focus:"One repeatable stroke and one routine you run on every shot.",why:"At this level the biggest gains come from a stance that lands in the same place, a stroke that stays straight, and a routine that turns misses into information.",
+ daily:[["5 minutes",L("feet-only")],["10 minutes",L("stop-shot")+". Count how many stop dead and write the number."],["15 minutes",L("line-up")+", saying "+L("three-looks")+" on every ball."],["1 minute","One line in your notebook: drill, minutes, one target, yes or no."]],
+ week:[["Mon","Daily session, then "+L("freeze")+" for ten minutes."],["Tue","Daily session, then "+L("breath-drill")+", twenty shots."],["Wed","No table: "+L("tape-line")+", five minutes at home."],["Thu","Daily session, then "+L("bridge-drill")+", fifteen balls."],["Fri","Daily session, then "+L("holding-hand")+", twenty shots."],["Sat","Play racks for fun and log it as playing. Start the "+L("notebook")+"."],["Sun","Rest. "+L("visualization")+", ten minutes."]],
+ up:"Move toward the 400 plan when "+L("compass")+" gives you eight of ten stops in the zone at each distance, the book's standard, and your stop shot count has climbed from your first baseline."},
+"400":{focus:"Practice with a purpose. Speed control, position and a drill aimed at your real weakness.",why:"The book's five practice mistakes live here: playing instead of practicing, drills too easy or too hard, too few repetitions, and practicing the wrong game.",
+ daily:[["5 minutes",L("five-minute")],["1 minute",L("written-purpose")],["15 minutes",L("the-ladder")+" on the shot from your "+L("autopsy")+"."],["10 minutes",L("compass")+" or "+L("speed-lock")+"."],["10 minutes",L("standing-decision")+", one rack of six balls, every decision said out loud."]],
+ week:[["Mon","Daily session, then "+L("fifty-watch")+"."],["Tue","Daily session, then "+L("safety-drill")+", ten racks."],["Wed",L("break-drill")+", twenty tracked breaks, then "+L("progressive")+"."],["Thu","Daily session, then "+L("ladder-flow")+" or "+L("target-zones")+"."],["Fri","Daily session, then "+L("eighty")+". Add "+L("no-chalk")+" racks, in practice only."],["Sat","League or a match. Play "+L("chair")+". Add to your "+L("autopsy")+" notes after."],["Sun","Rest or play for fun. "+L("tape-line")+" if you miss the table."]],
+ up:"Move up one rung on "+L("the-ladder")+" when you make fourteen or more in twenty on two separate days. Graduate the shot to "+L("mixed-set")+" once it lands. "+L("speed-lock")+" passes at four of four, twice in a row."},
+"500":{focus:"Pressure, decisions and recovery. Your routine has to survive the hill.",why:"The book says that by around 500 Fargo the object ball is no longer the problem. What decides the match is who stays present, who recovers from a bad rack, and who holds their nerve at the hill.",
+ daily:[["5 minutes",L("five-minute")],["15 minutes",L("mixed-set")+", twenty-one shots."],["10 minutes","Two racks with the Three Ball Rule on every shot: if you cannot predict the cue ball for the next three balls, consider the safety."],["15 to 20 minutes","One pressure finisher from the weekly plan. The book suggests ending a normal session with fifteen or twenty minutes of pressure work."],["1 minute","One line in your "+L("error-log")+"."]],
+ week:[["Mon",L("one-ball-final")+": twenty neutral, twenty framed as the final. Record the gap."],["Tue",L("sitting-lead")+", then "+L("boring-ladder")+"."],["Wed",L("filmed-money")+", then "+L("three-rail")+"."],["Thu",L("consequence-ghost")+" with a real forfeit."],["Fri",L("gauntlet")+", then "+L("last-ball")+"."],["Sat","Match or tournament. Play "+L("chair")+". After a loss, the three line autopsy: one technical, one strategic, one psychological."],["Sun",L("quiet-room")+", ten minutes, and "+L("visualization")+". Recovery is where the adaptation takes hold."]],
+ up:"Track your "+L("one-ball-final")+" gap. When a stake stops producing any nerves, raise it a rung on the pressure ladder. For a season, plan backward from one event you care about, and treat smaller events as tests, not the exam."}
+};
+let level=store.get("ptr-level","300"); if(!PLANS[level])level="300";
+function weekKey(){return "ptr-week-"+level}
+function weekMsg(n){return n===0?"0 of 7 days done. Start whenever you are ready.":n===7?"7 of 7 days done. A full week. Be proud of that.":n+" of 7 days done. Keep going."}
+function renderPlan(){
+  document.querySelectorAll(".level-btn").forEach(b=>b.setAttribute("aria-selected",b.dataset.level===level));
+  const P=PLANS[level]; const done=store.get(weekKey(),{});
+  const weeks=store.get("ptr-weeks-"+level,0);
+  $("#plan-out").setAttribute("aria-labelledby","tab-"+level);
+  $("#plan-out").innerHTML=`
+   <div class="plan-top">
+     <div class="panel"><p class="eyebrow">${level} Fargo focus</p><p class="focus" style="margin-top:6px">${esc(P.focus)}</p><p class="muted" style="margin-top:8px">${esc(P.why)}</p></div>
+     <div class="panel"><p class="eyebrow">Daily session</p><ul class="session">${P.daily.map(([m,t])=>`<li><span class="mins tab-num">${m}</span><span>${t}</span></li>`).join("")}</ul></div>
+   </div>
+   <div class="panel"><p class="eyebrow">Your week</p>
+     <div class="week">${P.week.map(([d,t],i)=>`<label class="day${done[i]?" done":""}"><input type="checkbox" data-day="${i}" ${done[i]?"checked":""}><span class="dname">${({Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"})[d]||d}</span><span class="dtext">${t}</span></label>`).join("")}</div>
+     <div class="row-end"><span class="muted tab-num" id="week-count">${weekMsg(Object.values(done).filter(Boolean).length)}</span><button class="btn line small" type="button" id="week-reset">Start a new week</button></div>
+     <p class="muted tab-num" style="font-size:.9rem;margin-top:8px">${weeks?`Full weeks finished on the ${level} plan: ${weeks}.`:""}</p>
+   </div>
+   <details class="panel levelup fold" style="margin-top:16px"><summary><span class="q">How do you know you are ready for the next level?</span></summary><p>${P.up}</p></details>`;
+}
+document.querySelectorAll(".level-btn").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;store.set("ptr-level",level);renderPlan()}));
+$("#plan-out").addEventListener("change",e=>{const i=e.target.dataset.day;if(i===undefined)return;const done=store.get(weekKey(),{});done[i]=e.target.checked;store.set(weekKey(),done);e.target.closest(".day").classList.toggle("done",e.target.checked);$("#week-count").textContent=weekMsg(Object.values(done).filter(Boolean).length)});
+$("#plan-out").addEventListener("click",e=>{if(e.target.id==="week-reset"){const done=store.get(weekKey(),{});if(Object.values(done).filter(Boolean).length===7)store.set("ptr-weeks-"+level,store.get("ptr-weeks-"+level,0)+1);store.set(weekKey(),{});renderPlan()}});
+$("#plan-out").addEventListener("click",e=>{const l=e.target.closest(".day");if(l&&e.target.closest(".drill-link"))e.preventDefault()},true);
+
+/* ---------- QUIZ ---------- */
+const QZ=[
+{q:"Planning the rack. When you first step up after a break, what do you do?",o:["I systematically map a calculated safety or an exact three to four ball run.","I scan quickly for the shot with the most natural feel and rhythm.","I look for the most aggressive pocketing shot to seize control.","I find the easiest, lowest risk textbook shot and keep to safe, high percentage patterns."]},
+{q:"High pressure. On a hill-hill game, what error creeps in?",o:["Analysis paralysis. I over-analyze, freeze over the cue ball and struggle to pull the trigger.","Rushed rhythm. I abandon my routine and rush the stroke to get it over with.","Over-force. Adrenaline spikes and I hit the ball far too hard.","The decel. I tighten up and decelerate through the ball."]},
+{q:"Managing the miss. You just missed a standard shot. Walking to your chair, you:",o:["Start analyzing the trajectory and mechanics to solve the error.","Feel my confidence drop, like I have lost my feel for the table.","Get impatient or angry and want to get back and blast the next ball.","Treat it as a routine error, reset, and focus on fundamentals next turn."]},
+{q:"Preferred opponent. Who gives you the biggest edge?",o:["An erratic shooter whose positional errors I can exploit.","A fast, offensive player whose rhythm feeds my momentum.","A slow, defensive strategist I can intimidate on the scoreboard.","An impatient player who tilts when the game slows down."]},
+{q:"The perfect session. What makes practice truly satisfying?",o:["Solving a complex safety escape or an intricate multi-rail route.","Finding the zone and running racks on pure instinct and touch.","Dominating the table and beating the ghost or an opponent.","One hundred identical stop shots without a single breakdown."]}
+];
+const TYPES=["Architect","Artist","Warrior","Grind"];
+function quizTypes(){const a=store.get("ptr-quiz",{});if(Object.keys(a).length<5)return [];const c=[0,0,0,0];Object.values(a).forEach(v=>c[v]++);const max=Math.max(...c);return TYPES.filter((t,i)=>c[i]===max)}
+const PROF={
+Architect:{tag:"The Analytical Systemizer",mind:"You see the table as a physics puzzle or a chess match. Your strengths are pattern play, table mapping and precise safeties.",trap:"Analysis paralysis. Under pressure you start micromanaging your stroke and freeze over the ball.",fix:"Move from Judge to Scientist. Calculate, then commit: all analysis standing up, and the instant your bridge hand touches the cloth, the math is over.",drill:"no-sight",block:"Analysis Paralysis",tools:"Thought stopping, a cue word and centering. Backup: quiet eye, to force focus outward.",mistake:"You over design the drill and under shoot it. You need "+name("fifty-watch")+" most and enjoy it least.",assign:["feet-only","freeze","chair"]},
+Artist:{tag:"The Intuitive Flow Player",mind:"You play on visual memory, touch and momentum. You see the line and feel the speed.",trap:"Lost rhythm. A slow opponent or a few misses pushes you into playing consciously, and the feel breaks.",fix:"Guard your own tempo like a flame in the wind. Do not match the room. See it, feel it, send it, on your count.",drill:"three-second",block:"Lost Rhythm",tools:"Quiet eye, a tempo cue word and slow breathing. Backup: calm place imagery between racks.",mistake:"You drift. The session turns into trick shots. "+name("written-purpose")+" is your drill.",assign:["six-steps","tape-line","three-looks"]},
+Warrior:{tag:"The Result-Driven Competitor",mind:"You are competitive, aggressive and fueled by pressure. Your confidence lets you make shots that scare other players.",trap:"Emotional tilt. Frustration dumps adrenaline, the heart races and the stroke turns jerky.",fix:"Downregulate first, decide second. Breathe out the tiger, tap the page clean, and aim the adrenaline instead of being run by it.",drill:"autonomic-reset",block:"Emotional Tilt",tools:"The physiological sigh, the 4-7-8 breath and muscle release. Backup: reframe the charge as fuel.",mistake:"You choose drills that are too hard because easy ones feel like weakness. "+name("the-ladder")+" is your medicine.",assign:["holding-hand","standing-decision","error-log"]},
+Grind:{tag:"The Methodical Standardizer",mind:"You are patient, consistent and routine driven, with textbook fundamentals and few careless errors.",trap:"Playing not to lose. Fear of error tightens you up and you decelerate through the ball.",fix:"Practice aggression until it feels as safe as caution. Accelerate through the ball. Take the runout you earned. Trust the table you built.",drill:"velocity-grid",block:"The Decel",tools:"Centering for commitment and light activation. Backup: process imagery of a free stroke.",mistake:"You do fifty of everything, including shots you have owned for years. "+name("autopsy")+" tells you what deserves the fifty, and "+name("mixed-set")+" teaches that variety is not laziness.",assign:["five-minute","eighty","sitting-lead"]}
+};
+const answers=store.get("ptr-quiz",{});
+$("#quiz-form").innerHTML=QZ.map((x,i)=>`<fieldset><legend>${i+1}. ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${answers[i]==j?"checked":""}><span>${esc(o)}</span></label>`).join("")}</fieldset>`).join("");
+function qProgress(){const n=Object.keys(store.get("ptr-quiz",{})).length;$("#quiz-progress").textContent=n+" of 5 answered";}
+$("#quiz-form").addEventListener("change",e=>{const a=store.get("ptr-quiz",{});a[e.target.name.slice(1)]=+e.target.value;store.set("ptr-quiz",a);qProgress()});
+qProgress();
+function profHTML(t){const P=PROF[t];return `<div class="result-head"><p class="eyebrow" style="color:inherit;opacity:.85">Your pool personality</p><h3>The ${t}</h3><p>${esc(P.tag)}</p></div>
+<div class="panel"><dl class="kv"><dt>Your mindset</dt><dd>${esc(P.mind)}</dd><dt>Pressure trap</dt><dd>${esc(P.trap)}</dd><dt>The fix</dt><dd>${esc(P.fix)}</dd><dt>Your matrix drill</dt><dd>${L(P.drill)}</dd><dt>Recovery block to watch</dt><dd>${esc(P.block)}</dd><dt>Your calming tools</dt><dd>${esc(P.tools)}</dd><dt>Your practice mistake</dt><dd>${esc(P.mistake)}</dd><dt>Instructor assignments</dt><dd>${P.assign.map(L).join(", ")}</dd></dl></div>
+<div class="panel startplan"><p class="eyebrow">Start here this week</p><ol class="steps"><li><b>Your plan.</b> <button class="drill-link" type="button" data-goplan="1">Open the ${level} Fargo plan</button>, or pick the level closest to your rating.</li><li><b>Add your matrix drill</b> to the end of every session this week: ${L(P.drill)}.</li><li><b>Know your recovery block.</b> When a match slips, yours is most likely ${esc(P.block)}. <button class="drill-link" type="button" data-triage="${TR.findIndex(x=>x.n===P.block)}">Open it in recovery triage</button></li><li><b>Before your next match,</b> <button class="drill-link" type="button" data-gomd="1">open Match Day</button>.</li></ol></div>`}
+function showQuizResult(scroll){
+  const a=store.get("ptr-quiz",{}); const n=Object.keys(a).length;
+  if(n<5){$("#quiz-result").innerHTML=`<p class="note">Answer all five questions first. You have answered ${n}.</p>`;return}
+  const top=quizTypes();
+  $("#quiz-result").innerHTML=(top.length>1?`<p class="note"><b>A hybrid style.</b> You tied between the ${top.join(" and the ")}. The book says to read both profiles to see how they interact under pressure.</p>`:"")+top.map(profHTML).join("")+`<p class="credit"><b>These are performance types, not personality types.</b> They describe how a player cracks and recovers at the table, not who you are away from it.</p>`;
+  if(scroll)$("#quiz-result").scrollIntoView({block:"start"});
+}
+$("#quiz-go").addEventListener("click",()=>{showQuizResult(true);if(quizTypes().length)store.set("ptr-quiz-shown",true)});
+
+/* ---------- BREATH PACER ---------- */
+const BR=[
+{k:"sigh",n:"Physiological Sigh",ph:[["Breathe in",3,1],["Top it off",1,1.08],["Long exhale",7,.7]],d:"One full inhale through the nose, a second short sip to top the lungs off, then a long, slow exhale through the mouth. The book's pick for in-match recovery: one or two on the walk back to your chair.",c:"From the book's Regulation Toolbox. The seconds shown here are a pace for the pacer, not a count from the book."},
+{k:"478",n:"4-7-8",ph:[["Breathe in",4,1],["Hold",7,1],["Breathe out",8,.7]],d:"Inhale four, hold seven, exhale eight. A deeper settle, better in the chair when you have a full turn to wait out.",c:"From the book. The breath DeShawn used to break his tilt."},
+{k:"box",n:"Box Breathing",ph:[["Breathe in",4,1],["Hold",4,1],["Breathe out",4,.7],["Hold",4,.7]],d:"Inhale four, hold four, exhale four, hold four. Two or three cycles between racks, or before you stand up at hill-hill.",c:"From the book's Regulation Toolbox."},
+{k:"628",n:"Six, Two, Eight",ph:[["Breathe in",6,1],["Hold",2,1],["Breathe out",8,.7]],d:"In for six, hold for two, out slowly for eight. One or two cycles during a timeout, then ask yourself: am I ready to go on?",c:"Larry Nicholson's reset, as the book describes it. The count is a suggestion, not a requirement."},
+{k:"554",n:"The Author's Count",ph:[["Breathe in",5,1],["Hold",5,1],["Breathe out",4,.7]],d:"Five seconds in, hold for five, four seconds out, between innings. The breath from the comeback against a stronger player in the book. The exact counts matter less than the steady exhale and the ritual of it.",c:"Christian Lawson's own rhythm, from the book."}
+];
+let bSel=Math.min(Math.max(+store.get("ptr-breath",0)||0,0),BR.length-1),bTimer=null;
+function renderPats(){$("#breath-pats").innerHTML=BR.map((b,i)=>`<button class="chip" type="button" role="radio" aria-checked="${i===bSel}" aria-pressed="${i===bSel}" data-b="${i}">${esc(b.n)}</button>`).join("");$("#breath-desc").textContent=BR[bSel].d;$("#breath-credit").textContent=BR[bSel].c}
+$("#breath-pats").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;bSel=+b.dataset.b;store.set("ptr-breath",bSel);stopBreath();renderPats()});
+const orb=$("#orb");
+function stopBreath(){clearTimeout(bTimer);bTimer=null;orb.style.transitionDuration="0.6s";orb.style.transform="scale(.7)";$("#orb-phase").textContent="Ready";$("#orb-count").textContent=""}
+function runPhase(i,cycle){
+  const ph=BR[bSel].ph; if(i>=ph.length){i=0;cycle++} if(cycle>=4){stopBreath();$("#orb-phase").textContent="Well done";return}
+  const [label,sec,scale]=ph[i]; $("#orb-phase").textContent=label; orb.style.transitionDuration=sec+"s"; orb.style.transform="scale("+scale+")";
+  let left=sec; $("#orb-count").textContent=left;
+  const tick=()=>{left--; if(left>0){$("#orb-count").textContent=left;bTimer=setTimeout(tick,1000)} else runPhase(i+1,cycle)};
+  bTimer=setTimeout(tick,1000);
+}
+$("#breath-start").addEventListener("click",()=>{stopBreath();runPhase(0,0)});
+$("#breath-stop").addEventListener("click",stopBreath);
+renderPats();
+
+/* ---------- TRIAGE ---------- */
+const TR=[
+{n:"Analysis Paralysis",q:"Am I frozen over the ball, unable to pull the trigger?",feel:"You see four ways to play it and cannot choose. You get down, get up, get down again.",fix:"Calculate, then commit. One full look to choose, then the thinking phase is closed. If the freeze returns, drop your eyes to the contact point and let that one target crowd out the noise.",who:"The Architect"},
+{n:"The Rush",q:"Am I down and firing before I have truly seen it?",feel:"Balls are moving and you are not sure you ever aimed. It feels like urgency, but it is escape.",fix:"Reimpose your full pre-shot routine and do not start the final stroke until it is complete. Build a pause at the bottom of the stance. Slowing the routine does not slow the stroke.",who:"The Warrior, and the Artist when knocked off tempo"},
+{n:"Emotional Tilt",q:"Are my hands tight and my heart pounding after a mistake or a bad roll?",feel:"A miss, a bad roll or a needle lands, and your stroke goes jerky and brittle.",fix:"Interrupt the chemistry before you touch the cue. One cycle of 4-7-8. Then your fixed ritual, a tap of the shoe or a set of the chalk. Then reframe the adrenaline as fuel.",who:"The Warrior"},
+{n:"The Decel",q:"Am I steering the cue ball and playing not to lose?",feel:"On the shot that matters most, your stroke shortens and slows. You guide instead of stroke through.",fix:"Return to the felt speed of the shot and commit to stroking through it. Pick a spot a few inches past the cue ball and stroke to that spot. Trust the table you built.",who:"The Grind"},
+{n:"Lost Rhythm",q:"Has my rhythm vanished, every stroke feeling foreign?",feel:"Every shot is a separate mechanical event, and the harder you try to find the flow, the further it goes.",fix:"Stop hunting for rhythm and protect your own tempo. Use the 3-Second Tempo and the three beats: see it, feel it, send it. Do not match your opponent's pace.",who:"The Artist"},
+{n:"The Drift",q:"Am I flat, bored, or missing easy balls out of inattention?",feel:"You are not nervous at all. The match has gone long or the score feels decided.",fix:"Manufacture stakes. Make this rack the only rack, with a private goal. Sharpen one target. A firmer grip set or a quicker walk to the table nudges you back up the curve. Wake up, do not detonate.",who:"Everyone, most often late in long matches"},
+{n:"I cannot name it",q:"No time or clarity to diagnose?",feel:"The wheels are off and you need one circuit breaker you can run blind.",fix:"The Universal Reset. Stand away from the table. One slow breath with a long exhale. Your single fixed ritual. Choose one target for the next shot and say it in plain words. Step in and commit to that one thing.",who:"Anyone, any night"}
+];
+$("#triage-btns").innerHTML=TR.map((t,i)=>`<button class="chip" type="button" aria-pressed="false" data-t="${i}">${esc(t.n)}</button>`).join("");
+function showTriage(i){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==i));const t=TR[i];$("#triage-out").innerHTML=`<div class="panel" style="background:var(--surface-2)"><p class="kicker">${esc(t.q)}</p><h3 style="margin-top:6px">${esc(t.n)}</h3><dl class="kv" style="margin-top:10px"><dt>What it feels like</dt><dd>${esc(t.feel)}</dd><dt>The two minute fix</dt><dd>${esc(t.fix)}</dd><dt>Most prone</dt><dd>${esc(t.who)}</dd></dl></div>`}
+$("#triage-btns").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)showTriage(+b.dataset.t)});
+showTriage(0);
+if(store.get("ptr-quiz-shown",false)&&quizTypes().length)showQuizResult(false);
+
+/* ---------- SHOT CLOCK ---------- */
+let cLeft=30,cTimer=null;const face=$("#clock-face");
+function paint(){face.textContent=cLeft;face.classList.toggle("low",cLeft<=10)}
+$("#clock-start").addEventListener("click",()=>{clearInterval(cTimer);cLeft=30;paint();cTimer=setInterval(()=>{cLeft--;paint();if(cLeft<=0){clearInterval(cTimer);face.textContent="Shoot"}},1000)});
+$("#clock-reset").addEventListener("click",()=>{clearInterval(cTimer);cLeft=30;paint()});
+
+/* ---------- PRESSURE RUNG ---------- */
+const rs=$("#rung-sel");rs.value=store.get("ptr-rung","");rs.addEventListener("change",()=>store.set("ptr-rung",rs.value));
+
+/* ---------- SLUMP ---------- */
+const SL=[
+["I am inconsistent.","Where do your feet land? Walk in and stand up ten times and look.","Mark Finkelstein's ideas","feet-only"],
+["My stroke is fine, I need to work on position.","Can the stroke deliver the contact the position needs? If not, position knowledge is theoretical.","Mark Finkelstein's ideas","stop-shot"],
+["I am in a slump.","Which part of the routine drifted? Stance, decision, settle, backswing, hand, finish. One of them moved. Also check whether the field around you got stronger while your training stayed the same.","Mark Finkelstein's and Thorsten Hohmann's ideas","six-steps"],
+["I choke under pressure.","Are you trying to control the outcome or the process? Pressure lives in the first one.","Mark Finkelstein's ideas","one-ball-final"],
+["I need more spin to get position.","Is there an angle or a shorter route that needs none? Play a rack without chalk and find out.","Mark Finkelstein's ideas","no-chalk"],
+["I practice every day.","Toward what? Name the event. If there is no event, there is no plan.","Mark Finkelstein's ideas","written-purpose"],
+["I am an idiot.","What did the stroke do? Write that down instead.","Mark Finkelstein's ideas","notebook"],
+["I am aiming wrong.","Where does the tip finish, and is your head on the line? A stroke that steers or a head off center will miss a perfectly aimed shot.","Larry Nicholson's ideas","freeze"],
+["I cannot draw the ball.","Does the jerk appear only when an object ball is in front? Then it is a flinch, not a stroke, and the chalk mark target is the fix.","Larry Nicholson's ideas","chalk-mark"],
+["I just missed, it happens.","Was that a genuinely difficult shot, or a careless miss on a shot you know how to make?","Thorsten Hohmann's ideas","error-log"],
+["I could not find my stroke today.","Where were you standing? Was your stance built from a confirmed vision center or a guess?","Thorsten Hohmann's ideas","vision-center"],
+["I got nervous and rushed it.","Did you complete all three looks, or did the pocket look get skipped under pressure?","Thorsten Hohmann's ideas","three-looks"],
+["I just missed a routine cut.","Was the actual cut closer to a quarter ball than the half ball you assumed?","the coaching of Michael Yednak and Zion Zvi","fraction-ladder"],
+["My draw disappeared on that shot.","Was the shot long enough that the backspin bled off the cloth before it reached the object ball?","the coaching of Michael Yednak and Zion Zvi","surviving-backspin"],
+["That bank should have gone in.","Did you account for the ball's own radius against the rail, and was the cushion firm or dead?","the coaching of Michael Yednak and Zion Zvi","mirror-bank"]
+];
+$("#slump-select").innerHTML=SL.map((s,i)=>`<option value="${i}">"${esc(s[0])}"</option>`).join("");
+function showSlump(i){const s=SL[i];$("#slump-out").innerHTML=`<p class="kicker">Check first</p><p style="font-size:1.15rem;margin-top:4px">${esc(s[1])}</p><p style="margin-top:10px">Drill to run: ${L(s[3])}</p><p class="credit">Built by the book from ${esc(s[2])}.</p>`}
+let slSel=Math.min(Math.max(+store.get("ptr-slump",0)||0,0),SL.length-1);$("#slump-select").value=slSel;
+$("#slump-select").addEventListener("change",e=>{store.set("ptr-slump",+e.target.value);showSlump(+e.target.value)});showSlump(slSel);
+
+/* ---------- YOUR TURN ---------- */
+const PR=[
+["Before You Go Further","When you played your best pool, were you trying to eliminate nerves, or performing with them still present? Describe the difference."],
+["The Constant","When was the last time you missed a shot you make every day in practice? What was going through your head in the half second before you shot?"],
+["The Constant","What does pressure feel like in your body, and where do you feel it first?"],
+["Just You and the Table","If your stroke was never the problem, what is? Name it in one sentence."],
+["The Four Personalities","Describe your last real collapse at the table: what you did, what you thought, what you felt."],
+["What the Professionals Practice","Which of the six do you avoid because it is boring, and which because it is hard? They are not the same problem."],
+["What Nobody Practices","A world number one had never practiced her break. What is the break in your game, the thing you always skipped because it did not feel like a shot?"],
+["The Truth About Drills","Name the one shot or position that has cost you a game at least twice this year. Where on the Ladder would you start it so you make about five in ten?"],
+["The Game That Can Be Repeated","Write down, word for word, the last thing you said to yourself after a miss. What would you say to a friend instead?"],
+["The Process Behind the Stroke","When was the last time you made a shot decision after you were already down on the ball? What did it cost you?"],
+["Your Dose of Pressure","What is the lowest rung on your ladder, the smallest consequence that still makes your heart tick up?"],
+["Your Dose of Pressure","Which of your misses are the nervous kind, and which are the careless kind? Make two lists."],
+["Somewhere to Practice","Who do you play with regularly but do not really know? What would it take to ask them for one hour of partner exercises?"],
+["The Arena","When you are up four to nothing, what happens to you? When you are down four to nothing? Write both honestly."],
+["Your Toolbox","Pick your two calming tools. Name them, and name the exact moment in a match when each one fires."],
+["Fixing a Broken State","What is your universal reset? Write it as a checklist you can run in the chair in thirty seconds."]
+];
+let pIdx=(+store.get("ptr-prompt",0)||0)%PR.length;if(pIdx<0)pIdx=0;const notes=store.get("ptr-notes",{});
+function answered(){const n=store.get("ptr-notes",{});return PR.filter((x,i)=>(n[i]||"").trim()).length}
+function showPrompt(){$("#prompt-src").textContent="Your Turn: "+PR[pIdx][0];$("#prompt-text").textContent=PR[pIdx][1];$("#prompt-notes").value=notes[pIdx]||"";$("#prompt-pos").textContent="Prompt "+(pIdx+1)+" of "+PR.length+". You have answered "+answered()+"."}
+$("#prompt-notes").addEventListener("input",e=>{notes[pIdx]=e.target.value;store.set("ptr-notes",notes);$("#prompt-pos").textContent="Prompt "+(pIdx+1)+" of "+PR.length+". You have answered "+answered()+"."});
+$("#prompt-next").addEventListener("click",()=>{pIdx=(pIdx+1)%PR.length;store.set("ptr-prompt",pIdx);showPrompt()});
+$("#prompt-prev").addEventListener("click",()=>{pIdx=(pIdx-1+PR.length)%PR.length;store.set("ptr-prompt",pIdx);showPrompt()});
+showPrompt();
+
+/* ---------- MINDSET ---------- */
+const nm=$("#my-name"),nl=$("#name-line");
+function paintName(){const v=(nm.value||"").trim();nl.textContent=(v||"Your name")+", you know this shot. Breathe and play it."}
+nm.value=store.get("ptr-name","");paintName();
+nm.addEventListener("input",()=>{store.set("ptr-name",nm.value);paintName()});
+["if-a","if-b","letter"].forEach(k=>{const el=document.getElementById(k);if(!el)return;el.value=store.get("ptr-"+k,"");el.addEventListener("input",()=>store.set("ptr-"+k,el.value))});
+
+/* ---------- MATCH DAY ---------- */
+let mdView="";
+const mdOut=$("#md-out");
+function mdStep(t){return `<li><span>${t}</span></li>`}
+function mdBefore(){
+  mdView="before";
+  const n=(store.get("ptr-name","")||"").trim(),a=(store.get("ptr-if-a","")||"").trim(),b=(store.get("ptr-if-b","")||"").trim(),cue=store.get("ptr-cue","");
+  mdOut.innerHTML=`<ol class="md-steps">`+
+  mdStep(`<b>Say it to yourself, by name.</b><span class="say" style="display:block">${n?esc(n):"Your name"}, you know this shot. Breathe and play it.</span>${n?"":`<button class="drill-link" type="button" data-md="name">Add your name</button>`}`)+
+  mdStep(`<b>Your if-then plan.</b><br>${a&&b?`If ${esc(a)}, then I will ${esc(b)}.`:`You have not written one yet. <button class="drill-link" type="button" data-md="plan">Write it now</button>`}`)+
+  mdStep(`<b>Your cue words for the stroke.</b><br><input type="text" id="md-cue" placeholder="smooth, stay down" value="${esc(cue)}" aria-label="Your cue words">`)+
+  mdStep(`<b>One slow breath before you walk in,</b> with a long exhale. <button class="drill-link" type="button" data-md="breath">Open the breath pacer</button>`)+
+  mdStep(`<b>After any miss,</b> give yourself three seconds to treat it as data. A fact, not a verdict. Then the next shot is a clean page.`)+
+  `</ol><p class="say" style="margin-top:16px">Go and play your game.</p>`;
+}
+function mdAfter(){
+  mdView="after";
+  mdOut.innerHTML=`<p class="kicker" style="margin-top:14px">How did it go?</p><div class="cta" style="margin-top:8px"><button class="btn line small" type="button" data-md="won">I won</button><button class="btn line small" type="button" data-md="lost">I lost</button></div><div id="md-res" aria-live="polite"></div>`;
+}
+function mdLost(){
+  $("#md-res").innerHTML=`<ol class="md-steps">`+
+  mdStep(`<b>First, the walk.</b> Two or three brisk minutes, and make the exhale the longest part of every breath.`)+
+  mdStep(`<b>Then the drive home letter.</b> Write to yourself the way you would write to a friend who just lost the same match. <button class="drill-link" type="button" data-md="letter">Open my letter</button>`)+
+  mdStep(`<b>Tomorrow, the three line autopsy.</b> One technical note, one strategic, one psychological. Then let it go.`)+
+  `</ol><p class="say" style="margin-top:16px">A loss is information, not a verdict.</p>`;
+}
+function mdWon(){
+  const bank=store.get("ptr-bank","");
+  $("#md-res").innerHTML=`<ol class="md-steps">`+
+  mdStep(`<b>Bank it.</b> Name what won it in one sentence, say "banked," and put it away.<br><input type="text" id="md-bank" placeholder="What won it today" value="${esc(bank)}" aria-label="What won it today">`)+
+  mdStep(`<b>Win warm.</b> Shake hands and tell your opponent about one good shot they played.`)+
+  mdStep(`<b>One thing to work on.</b> Even a win has one. Write it on the Your Turn page, then let it go.`)+
+  `</ol><p class="say" style="margin-top:16px">Enjoy it. You earned it.</p>`;
+}
+function openFoldFor(id){const el=document.getElementById(id);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.focus({preventScroll:true})}
+$("#md-before").addEventListener("click",mdBefore);
+$("#md-after").addEventListener("click",mdAfter);
+mdOut.addEventListener("click",e=>{const b=e.target.closest("[data-md]");if(!b)return;const k=b.dataset.md;
+  if(k==="name")openFoldFor("my-name");else if(k==="plan")openFoldFor("if-a");else if(k==="letter")openFoldFor("letter");
+  else if(k==="breath")$("#pacer").scrollIntoView({block:"start"});else if(k==="won")mdWon();else if(k==="lost")mdLost();});
+mdOut.addEventListener("input",e=>{if(e.target.id==="md-cue")store.set("ptr-cue",e.target.value);if(e.target.id==="md-bank")store.set("ptr-bank",e.target.value)});
+["my-name","if-a","if-b"].forEach(k=>{const el=document.getElementById(k);if(el)el.addEventListener("input",()=>{if(mdView==="before")mdBefore()})});
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-goplan]")){$("#plans").scrollIntoView();return}
+  const t=e.target.closest("[data-triage]");if(t){showTriage(+t.dataset.triage);$("#triage-btns").scrollIntoView({block:"center"});return}
+  if(e.target.closest("[data-gomd]")){$("#matchday").scrollIntoView();return}
+});
+
+/* ---------- YOUR NUMBERS ---------- */
+const LOGM=[
+{k:"stop",n:"Stop Shot Baseline",lbl:"Stops out of 50",min:0,max:50,up:true,d:"stop-shot",std:"Your first number is your baseline. Watch it climb."},
+{k:"compass",n:"Speed Control Compass",lbl:"Stops in the zone out of 10",min:0,max:10,up:true,d:"compass",std:"The book's standard is eight of ten before you move to the next distance."},
+{k:"ladder",n:"The Ladder",lbl:"Makes out of 20",min:0,max:20,up:true,d:"the-ladder",std:"Move up a rung at fourteen or more in twenty, on two separate days."},
+{k:"obf",n:"One-Ball Final gap",lbl:"Neutral makes minus final makes",min:-20,max:20,up:false,d:"one-ball-final",std:"Twenty neutral, twenty framed as the final. Log the difference. Smaller is better."}
+];
+let logSel=store.get("ptr-log-m","stop");if(!LOGM.find(m=>m.k===logSel))logSel="stop";
+$("#log-m").innerHTML=LOGM.map(m=>`<option value="${m.k}" ${m.k===logSel?"selected":""}>${esc(m.n)}</option>`).join("");
+function curM(){return LOGM.find(m=>m.k===logSel)}
+function renderLog(){
+  const M=curM(),all=store.get("ptr-log",{}),list=(all[M.k]||[]);
+  $("#log-lbl").textContent=M.lbl;const v=$("#log-v");v.min=M.min;v.max=M.max;
+  $("#log-std").innerHTML=`${esc(M.std)} Drill: ${L(M.d)}.`;
+  if(!list.length){$("#log-out").innerHTML=`<p class="muted" style="margin-top:12px">No numbers logged yet for this test.</p>`;return}
+  const show=list.slice(-10),span=Math.max(1,M.max-Math.min(0,M.min));
+  const bars=show.map(e=>{const p=String(e.d).split("-");const h=Math.max(4,Math.round(Math.abs(e.v)/span*100));return `<div class="col"><b class="tab-num">${esc(e.v)}</b><i style="height:${h}px"></i><span class="tab-num">${+p[1]}/${+p[2]}</span></div>`}).join("");
+  const first=list[0].v,last=list[list.length-1].v;let msg;
+  if(list.length===1)msg="That is your baseline. Come back and beat it.";
+  else if(M.up?last>first:last<first)msg=M.up?`Up from ${first} to ${last}. That is real progress.`:`Down from ${first} to ${last}. Your nerves are costing you less.`;
+  else msg="Not there yet. Keep logging. The trend matters more than any one day.";
+  $("#log-out").innerHTML=`<div class="bars">${bars}</div><p class="say" style="font-size:1.05rem;margin-top:12px">${esc(msg)}</p><button class="btn line small" type="button" id="log-undo">Remove last entry</button>`;
+}
+$("#log-m").addEventListener("change",e=>{logSel=e.target.value;store.set("ptr-log-m",logSel);$("#log-v").value="";renderLog()});
+$("#log-save").addEventListener("click",()=>{const M=curM(),raw=$("#log-v").value.trim(),n=Number(raw);
+  if(raw===""||!Number.isInteger(n)||n<M.min||n>M.max){$("#log-out").insertAdjacentHTML("afterbegin",`<p class="note" style="margin-top:12px">Enter a whole number from ${M.min} to ${M.max}.</p>`);return}
+  const t=new Date(),all=store.get("ptr-log",{});(all[M.k]=all[M.k]||[]).push({d:t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate(),v:n});store.set("ptr-log",all);$("#log-v").value="";renderLog()});
+$("#log-out").addEventListener("click",e=>{if(e.target.id!=="log-undo")return;const all=store.get("ptr-log",{});if(all[logSel]&&all[logSel].length){all[logSel].pop();store.set("ptr-log",all)}renderLog()});
+renderLog();
+
+/* ---------- MY PROGRESS ---------- */
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function niceDate(iso){const t=new Date(iso);if(isNaN(t))return "";return MONTHS[t.getMonth()]+" "+t.getDate()+", "+t.getFullYear()}
+const lastVisit=store.get("ptr-last-visit","");
+function stat(num,label,link,linkText){return `<div class="stat"><b class="tab-num">${num}</b><span>${label}</span>${link?`<a href="${link}">${linkText}</a>`:""}</div>`}
+function renderProgress(){
+  const dm=store.get("ptr-done",{});
+  const drillsDone=D.filter(d=>dm[d.id]).length, teamDone=TEAM.filter(d=>dm[d.id]).length;
+  const wk=store.get("ptr-week-"+level,{}),days=Object.values(wk).filter(Boolean).length;
+  const ans=answered();
+  const lg=store.get("ptr-log",{}),logged=Object.values(lg).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
+  const sec=Object.keys(store.get("ptr-secnotes",{})).length+Object.keys(store.get("ptr-dnotes",{})).length;
+  const types=quizTypes();
+  const nm2=(store.get("ptr-name","")||"").trim();
+  let w;
+  if(!canSave)w="Your browser is not saving right now. Private browsing can block it, so your ticks and notes will be lost when you close this page.";
+  else if(lastVisit)w=(nm2?"Welcome back, "+nm2+".":"Welcome back.")+" Your last visit on this device was "+niceDate(lastVisit)+".";
+  else w="Welcome. Everything you tick and write here is kept on this device, so you can pick up where you left off.";
+  $("#welcome").textContent=w;
+  $("#stats").innerHTML=
+    stat(drillsDone+" of "+D.length,"drills run","#drills","Open the drill library")+
+    stat(days+" of 7","days done this week on the "+level+" plan","#plans","Open my plan")+
+    stat(ans+" of "+PR.length,"Your Turn answers written","#yourturn","Continue at prompt "+(pIdx+1))+
+    stat(logged,logged===1?"number logged":"numbers logged","#numbers","Log a number")+
+    stat(teamDone+" of "+TEAM.length,"partner exercises run","#team","Open team exercises")+
+    stat(types.length?types.map(t=>"The "+t).join(" and "):"Not yet","my pool personality","#quiz",types.length?"See my result":"Take the quiz")+
+    (sec?stat(sec,sec===1?"note saved":"notes saved",null,""):"");
+  const pct=Math.round(drillsDone/D.length*100);
+  $("#bar-fill").style.width=pct+"%";
+  $("#bar-label").textContent=pct+"% of the drill library run so far.";
+}
+
+/* ---------- BACKUP, RESTORE, CLEAR ---------- */
+const msg=(t,bad)=>{const m=$("#tool-msg");m.textContent=t;m.classList.toggle("bad",!!bad)};
+function myKeys(){const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("ptr-"))k.push(x)}return k}
+$("#bk-save").addEventListener("click",()=>{
+  try{const out={app:"80-percent-training-room",saved:new Date().toISOString(),data:{}};myKeys().forEach(k=>out.data[k]=localStorage.getItem(k));
+    const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),a=document.createElement("a"),t=new Date();
+    a.href=URL.createObjectURL(blob);a.download="training-room-backup-"+t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")+".json";
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+    msg("Backup file saved. Keep it somewhere safe, then open it on your other device with Open a backup file.")}
+  catch(e){msg("The backup could not be saved on this browser.",true)}
+});
+$("#bk-load").addEventListener("click",()=>$("#bk-file").click());
+$("#bk-file").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=="80-percent-training-room"||typeof o.data!=="object")throw 0;
+      let n=0;Object.entries(o.data).forEach(([k,v])=>{if(typeof k==="string"&&k.startsWith("ptr-")&&typeof v==="string"){localStorage.setItem(k,v);n++}});
+      localStorage.setItem("ptr-restored","1");location.reload()}
+    catch(err){msg("That file is not a Training Room backup, so nothing was changed.",true)}};
+  r.readAsText(f);e.target.value="";
+});
+$("#clr-ask").addEventListener("click",()=>{$("#clr-confirm").hidden=false;$("#clr-yes").focus()});
+$("#clr-no").addEventListener("click",()=>{$("#clr-confirm").hidden=true;msg("Nothing was cleared.")});
+$("#clr-yes").addEventListener("click",()=>{try{myKeys().forEach(k=>localStorage.removeItem(k));localStorage.setItem("ptr-cleared","1")}catch(e){}location.reload()});
+
+/* ---------- FOLDS ---------- */
+document.querySelectorAll("h3[data-q]").forEach(h=>{const p=h.closest(".panel");if(!p)return;const d=document.createElement("details");d.className=p.className+" fold";const st=p.getAttribute("style");if(st)d.setAttribute("style",st);const s=document.createElement("summary");s.innerHTML=`<span class="q">${esc(h.dataset.q)}</span><span class="topic">${esc(h.textContent)}</span>`;h.remove();d.appendChild(s);while(p.firstChild)d.appendChild(p.firstChild);p.replaceWith(d)});
+
+renderFilters();renderDrills();renderPlan();renderProgress();
+try{
+  if(localStorage.getItem("ptr-restored")){localStorage.removeItem("ptr-restored");msg("Your backup is restored. Your progress and notes are back.")}
+  if(localStorage.getItem("ptr-cleared")){localStorage.removeItem("ptr-cleared");msg("Everything is cleared from this device.")}
+  localStorage.setItem("ptr-last-visit",JSON.stringify(new Date().toISOString()));
+}catch(e){}
+})();
+</script>
+</body>
+</html>
