@@ -259,10 +259,11 @@ footer .grid{gap:10px}
   <div class="wrap">
     <p class="hero-kicker">The Training Room for Pool: The Mental Game Is 80%</p>
     <h1><span>Just you and the table.</span>Nothing else matters.</h1>
-    <p class="lede">Start where you are. Pick your level, do one session at a time, and treat every miss as information, not a verdict. Daily and weekly drills for 300, 400 and 500 Fargo players, and the mental routines from the book, for players on their own and on a team.</p>
+    <p class="lede">Start where you are. Pick your level, do one session at a time, and treat every miss as information, not a verdict. Daily and weekly drills for 300, 400 and 500 Fargo players, and the mental routines from the book, for players on their own and on a team, plus a four week program for self-doubt.</p>
     <div class="cta">
       <a class="btn" href="#plans">Find your plan</a>
       <a class="btn ghost" href="#progress">My progress</a>
+      <a class="btn ghost" href="#doubt">Beat self-doubt</a>
       <a class="btn ghost" href="#quiz">Take the personality quiz</a>
       <a class="btn ghost" href="#matchday">Playing today?</a>
     </div>
@@ -272,7 +273,7 @@ footer .grid{gap:10px}
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a href="#progress">My Progress</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
+    <a href="#progress">My Progress</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#doubt">Beat Self-Doubt</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
   </div>
 </nav>
 
@@ -380,6 +381,73 @@ footer .grid{gap:10px}
     <p class="credit" style="margin-top:14px">These four tools come from published research, not from the book.</p>
   </div>
 </section>
+
+<!-- SELF-DOUBT PROGRAM -->
+<section id="doubt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The self-doubt program</p>
+      <h2>Prove it to yourself</h2>
+      <p>Every player has self-doubt. Doubt is a feeling, and a record is a fact. For four weeks you film your practice, log what you see, and answer each doubt with something you can point to. By the end, your own evidence does the talking.</p>
+    </div>
+    <p class="note"><b>How this program was built.</b> It is this site's plan, made from the book's ideas: track your results so feelings become facts, treat a miss as a data point and not a verdict, write worries down to get them out of your head, film yourself under pressure and watch it back, and build confidence by doing the thing before you feel ready.</p>
+
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="panel">
+        <h3>How to film yourself</h3>
+        <ul class="plain">
+          <li><b>Where.</b> Prop your phone on a chair, a shelf or a small tripod. One video from the side shows your stroke. One from behind the cue shows your line.</li>
+          <li><b>What.</b> The same ten shots each time, from the same spot, so week one and week four can be compared fairly.</li>
+          <li><b>How to watch.</b> Sound off, once through, looking for one thing only: head still, the pause, the finish, or the freeze.</li>
+          <li><b>When to watch.</b> Not straight after a loss. Tomorrow, with a calm head.</li>
+          <li><b>Write a fact, not a verdict.</b> "My head lifted on three of ten" helps. "I am useless" does not.</li>
+        </ul>
+        <p class="credit"><b>Your videos never leave your phone.</b> This site cannot see or upload them. Write the date in your log so you can find the video later.</p>
+      </div>
+      <div class="panel" id="doubt-weeks-wrap">
+        <h3>Your four weeks</h3>
+        <p class="muted" id="doubt-count" style="margin-bottom:8px"></p>
+        <div id="doubt-weeks"></div>
+        <div class="row-end"><span class="muted" style="font-size:.9rem">Saved only on this device.</span><button class="btn line small" type="button" id="doubt-restart">Start the four weeks again</button></div>
+      </div>
+    </div>
+
+    <div class="panel" id="doubt-facts-panel" style="margin-top:16px">
+      <h3>Doubt and fact</h3>
+      <p>Write what the doubt says, word for word. Then, when you have it, write what your record actually shows. The doubt does not get the last word. Your evidence does.</p>
+      <div class="grid cols-2" style="margin-top:12px;gap:10px">
+        <label class="muted" style="display:grid;gap:4px">What my doubt says<textarea id="df-doubt" style="min-height:70px" placeholder="I always miss the long ones when it matters."></textarea></label>
+        <label class="muted" style="display:grid;gap:4px">What my record shows (you can add this later)<textarea id="df-fact" style="min-height:70px" placeholder="Last Tuesday I made 7 of 10 long ones on camera."></textarea></label>
+      </div>
+      <div class="cta" style="margin-top:10px"><button class="btn small" type="button" id="df-save">Save it</button></div>
+      <div id="df-list" aria-live="polite" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel" id="doubt-log-panel" style="margin-top:16px">
+      <h3>My progress log</h3>
+      <p>One entry per session. It takes a minute. Over weeks, it becomes the proof your doubt cannot argue with.</p>
+      <div class="log-row" style="align-items:stretch">
+        <label style="flex:1 1 220px">What I worked on<input type="text" id="dl-what" style="width:100%" placeholder="Long straight-in shots, filmed from the side"></label>
+        <label>Made<input type="number" id="dl-made" inputmode="numeric" min="0"></label>
+        <label>Out of<input type="number" id="dl-of" inputmode="numeric" min="1"></label>
+        <label>How sure I felt before, 1 to 10<input type="number" id="dl-sure" inputmode="numeric" min="1" max="10"></label>
+      </div>
+      <div class="grid cols-2" style="margin-top:10px;gap:10px">
+        <label class="muted" style="display:grid;gap:4px">One fact the video showed<textarea id="dl-fact" style="min-height:60px" placeholder="Head stayed down on 8 of 10."></textarea></label>
+        <label class="muted" style="display:grid;gap:4px">One thing I did well<textarea id="dl-well" style="min-height:60px" placeholder="Kept the same routine on every shot."></textarea></label>
+      </div>
+      <div class="cta" style="margin-top:10px"><button class="btn small" type="button" id="dl-save">Add to my log</button></div>
+      <p class="status-msg" id="dl-msg" role="status" aria-live="polite"></p>
+      <div id="dl-trend" aria-live="polite"></div>
+      <div id="dl-list"></div>
+    </div>
+    <p class="credit" style="margin-top:14px">If doubt follows you away from the table and into the rest of your life, talking to someone you trust, or to a professional, is a strong move. The book says the same about sports psychologists: seeing one is a professional choice, not a sign that something is wrong with you.</p>
+    <div class="mynotes-slot" data-notes="doubt" data-label="My notes on self-doubt"></div>
+    <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wrap"><blockquote class="pull"><p>Do it before you feel ready.</p><small>Confidence comes from doing the thing and discovering that you were ready.</small></blockquote></div>
 
 <div class="wrap"><blockquote class="pull"><p>You will drift. Every player drifts.</p><small>The good player is not the one who never drifts. They notice when they have, and they come back faster.</small></blockquote></div>
 
@@ -1166,6 +1234,79 @@ $("#log-save").addEventListener("click",()=>{const M=curM(),raw=$("#log-v").valu
 $("#log-out").addEventListener("click",e=>{if(e.target.id!=="log-undo")return;const all=store.get("ptr-log",{});if(all[logSel]&&all[logSel].length){all[logSel].pop();store.set("ptr-log",all)}renderLog()});
 renderLog();
 
+/* ---------- SELF-DOUBT PROGRAM ---------- */
+const DW=[
+{t:"Week one: write it down and film it",s:[
+ ["d1a","Write your doubt down, word for word, in the Doubt and fact box. Getting it on paper moves it out of your head."],
+ ["d1b","Film ten ordinary practice shots from one spot. Do not watch them yet."],
+ ["d1c","Set a baseline: run the "+L("stop-shot")+" and log the number in Your numbers."]]},
+{t:"Week two: collect evidence",s:[
+ ["d2a","Watch week one's video once, sound off, and write one fact in your log."],
+ ["d2b","Go back to each doubt you wrote and add what your record shows."],
+ ["d2c","Log three practice sessions this week, with one thing you did well each time."]]},
+{t:"Week three: put the camera on the pressure",s:[
+ ["d3a","Run "+L("filmed-money")+" and film every money ball."],
+ ["d3b","Watch it back for your routine, not the result. Did you run the same routine on the money balls as on the easy ones?"],
+ ["d3c","Climb one rung on the <a href=\"#pressure\">pressure ladder</a>."]]},
+{t:"Week four: before you feel ready",s:[
+ ["d4a","Play the match you would normally avoid, against someone better, and film it."],
+ ["d4b","Watch week one and week four side by side. Write what changed."],
+ ["d4c","Read your whole log from the first entry. That record is your answer to the doubt."]]}
+];
+const DSTEPS=DW.reduce((n,w)=>n+w.s.length,0);
+function renderDoubtWeeks(){
+  const done=store.get("ptr-doubt-steps",{});
+  $("#doubt-weeks").innerHTML=DW.map(w=>`<p class="kicker" style="margin-top:12px">${esc(w.t)}</p><div class="week">${w.s.map(([id,t])=>`<label class="day${done[id]?" done":""}" style="grid-template-columns:auto 1fr"><input type="checkbox" data-dstep="${id}" ${done[id]?"checked":""}><span class="dtext">${t}</span></label>`).join("")}</div>`).join("");
+  const n=Object.keys(done).length;
+  $("#doubt-count").textContent=n+" of "+DSTEPS+" steps done."+(n===DSTEPS?" Four weeks finished. Look how far you came.":"");
+}
+$("#doubt-weeks").addEventListener("change",e=>{const id=e.target.dataset.dstep;if(!id)return;const d=store.get("ptr-doubt-steps",{});if(e.target.checked){const t=new Date();d[id]=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}else delete d[id];store.set("ptr-doubt-steps",d);renderDoubtWeeks()});
+$("#doubt-weeks").addEventListener("click",e=>{if(e.target.closest(".drill-link,a"))e.preventDefault()},true);
+$("#doubt-weeks").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a){document.querySelector(a.getAttribute("href")).scrollIntoView()}});
+$("#doubt-restart").addEventListener("click",()=>{store.set("ptr-doubt-steps",{});renderDoubtWeeks()});
+renderDoubtWeeks();
+
+function shortDate(d){const p=String(d||"").split("-");return p.length===3?(+p[1])+"/"+(+p[2])+"/"+p[0]:""}
+function today(){const t=new Date();return t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}
+function renderFacts(){
+  const L2=store.get("ptr-doubt-facts",[]);
+  if(!L2.length){$("#df-list").innerHTML=`<p class="muted">Nothing written yet.</p>`;return}
+  $("#df-list").innerHTML=L2.map((x,i)=>`<div class="panel" style="background:var(--surface-2);margin-top:8px"><p class="muted" style="font-size:.85rem">${esc(shortDate(x.d))}</p><p><b>Doubt:</b> ${esc(x.doubt)}</p>${x.fact?`<p><b>Fact:</b> ${esc(x.fact)}</p>`:`<p style="margin-top:6px"><label class="muted" style="display:grid;gap:4px">Add what your record shows<input type="text" data-dfadd="${i}" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></label></p><button class="btn line small" type="button" data-dfsave="${i}" style="margin-top:6px">Save the fact</button>`}<button class="drill-link" type="button" data-dfdel="${i}" style="margin-top:8px;font-size:.85rem">Remove</button></div>`).join("");
+}
+$("#df-save").addEventListener("click",()=>{const a=$("#df-doubt").value.trim(),b=$("#df-fact").value.trim();if(!a)return;const L2=store.get("ptr-doubt-facts",[]);L2.unshift({d:today(),doubt:a,fact:b});store.set("ptr-doubt-facts",L2);$("#df-doubt").value="";$("#df-fact").value="";renderFacts()});
+$("#df-list").addEventListener("click",e=>{const s=e.target.closest("[data-dfsave]"),r=e.target.closest("[data-dfdel]");const L2=store.get("ptr-doubt-facts",[]);
+  if(s){const i=+s.dataset.dfsave,inp=document.querySelector(`[data-dfadd="${i}"]`);if(inp&&inp.value.trim()&&L2[i]){L2[i].fact=inp.value.trim();store.set("ptr-doubt-facts",L2);renderFacts()}}
+  if(r){const i=+r.dataset.dfdel;L2.splice(i,1);store.set("ptr-doubt-facts",L2);renderFacts()}});
+renderFacts();
+
+function avg(a){return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:0}
+function renderDLog(){
+  const L2=store.get("ptr-doubt-log",[]);
+  if(!L2.length){$("#dl-trend").innerHTML="";$("#dl-list").innerHTML=`<p class="muted" style="margin-top:10px">No entries yet. Your first entry is your starting point.</p>`;return}
+  const chrono=L2.slice().reverse(),sure=chrono.filter(x=>x.sure).map(x=>x.sure),rate=chrono.filter(x=>x.of).map(x=>Math.round(x.made/x.of*100));
+  let msg="";
+  if(sure.length>=4){const a=avg(sure.slice(0,3)),b=avg(sure.slice(-3));msg+=`How sure you felt: ${a} out of 10 in your first three entries, ${b} in your last three. `}
+  if(rate.length>=4){const a=Math.round(avg(rate.slice(0,3))),b=Math.round(avg(rate.slice(-3)));msg+=`What you made: ${a}% in your first three entries, ${b}% in your last three.`}
+  if(!msg)msg="Keep logging. After four entries you will see how your feeling and your record compare.";
+  const bars=chrono.slice(-10).filter(x=>x.sure).map(x=>`<div class="col"><b class="tab-num">${x.sure}</b><i style="height:${x.sure*10}px"></i><span class="tab-num">${esc(shortDate(x.d).split("/").slice(0,2).join("/"))}</span></div>`).join("");
+  $("#dl-trend").innerHTML=(bars?`<p class="kicker" style="margin-top:14px">How sure you felt before each session</p><div class="bars" style="height:130px">${bars}</div>`:"")+`<p class="say" style="font-size:1.02rem;margin-top:10px">${esc(msg)}</p>`;
+  $("#dl-list").innerHTML=`<p class="kicker" style="margin-top:14px">${L2.length} ${L2.length===1?"entry":"entries"}, newest first</p>`+L2.map((x,i)=>`<div class="panel" style="background:var(--surface-2);margin-top:8px"><p class="muted" style="font-size:.85rem">${esc(shortDate(x.d))}${x.of?`. Made ${esc(x.made)} of ${esc(x.of)}`:""}${x.sure?`. Felt ${esc(x.sure)} out of 10 before`:""}</p>${x.what?`<p><b>${esc(x.what)}</b></p>`:""}${x.fact?`<p>Video fact: ${esc(x.fact)}</p>`:""}${x.well?`<p>Did well: ${esc(x.well)}</p>`:""}<button class="drill-link" type="button" data-dldel="${i}" style="margin-top:6px;font-size:.85rem">Remove</button></div>`).join("");
+}
+$("#dl-save").addEventListener("click",()=>{
+  const what=$("#dl-what").value.trim(),fact=$("#dl-fact").value.trim(),well=$("#dl-well").value.trim();
+  const mr=$("#dl-made").value.trim(),or=$("#dl-of").value.trim(),sr=$("#dl-sure").value.trim();
+  const made=mr===""?null:Number(mr),of=or===""?null:Number(or),sure=sr===""?null:Number(sr);
+  const m=$("#dl-msg");m.classList.remove("bad");
+  if(!what&&!fact&&!well&&made===null&&sure===null){m.textContent="Write at least one thing first.";m.classList.add("bad");return}
+  if(sure!==null&&(!Number.isInteger(sure)||sure<1||sure>10)){m.textContent="How sure you felt is a whole number from 1 to 10.";m.classList.add("bad");return}
+  if((made!==null)!==(of!==null)||(of!==null&&(!Number.isInteger(made)||!Number.isInteger(of)||of<1||made<0||made>of))){m.textContent="Made and out of need whole numbers, with made no bigger than out of.";m.classList.add("bad");return}
+  const L2=store.get("ptr-doubt-log",[]);L2.unshift({d:today(),what,made,of,sure,fact,well});store.set("ptr-doubt-log",L2);
+  ["#dl-what","#dl-made","#dl-of","#dl-sure","#dl-fact","#dl-well"].forEach(s=>$(s).value="");
+  m.textContent="Added. That is one more piece of evidence.";renderDLog();
+});
+$("#dl-list").addEventListener("click",e=>{const r=e.target.closest("[data-dldel]");if(!r)return;const L2=store.get("ptr-doubt-log",[]);L2.splice(+r.dataset.dldel,1);store.set("ptr-doubt-log",L2);renderDLog()});
+renderDLog();
+
 /* ---------- MY PROGRESS ---------- */
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function niceDate(iso){const t=new Date(iso);if(isNaN(t))return "";return MONTHS[t.getMonth()]+" "+t.getDate()+", "+t.getFullYear()}
@@ -1177,7 +1318,7 @@ function renderProgress(){
   const wk=store.get("ptr-week-"+level,{}),days=Object.values(wk).filter(Boolean).length;
   const ans=answered();
   const lg=store.get("ptr-log",{}),logged=Object.values(lg).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
-  const sec=Object.keys(store.get("ptr-secnotes",{})).length+Object.keys(store.get("ptr-dnotes",{})).length;
+  const sec=Object.keys(store.get("ptr-secnotes",{})).length+Object.keys(store.get("ptr-dnotes",{})).length+store.get("ptr-doubt-facts",[]).length;
   const types=quizTypes();
   const nm2=(store.get("ptr-name","")||"").trim();
   let w;
@@ -1190,6 +1331,8 @@ function renderProgress(){
     stat(days+" of 7","days done this week on the "+level+" plan","#plans","Open my plan")+
     stat(ans+" of "+PR.length,"Your Turn answers written","#yourturn","Continue at prompt "+(pIdx+1))+
     stat(logged,logged===1?"number logged":"numbers logged","#numbers","Log a number")+
+    stat(Object.keys(store.get("ptr-doubt-steps",{})).length+" of "+DSTEPS,"self-doubt program steps done","#doubt","Open the program")+
+    stat(store.get("ptr-doubt-log",[]).length,"progress log entries","#doubt-log-panel","Add an entry")+
     stat(teamDone+" of "+TEAM.length,"partner exercises run","#team","Open team exercises")+
     stat(types.length?types.map(t=>"The "+t).join(" and "):"Not yet","my pool personality","#quiz",types.length?"See my result":"Take the quiz")+
     (sec?stat(sec,sec===1?"note saved":"notes saved",null,""):"");
