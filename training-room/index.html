@@ -126,6 +126,12 @@ ol.steps,ul.plain{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px}
 .toast p{margin:0;font-size:.95rem}
 .toast p b{color:var(--diamond)}
 .toast button{margin-left:auto;background:none;border:1px solid var(--hero-muted);color:var(--hero-ink);border-radius:8px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.acct{margin-top:16px;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.acct p{max-width:72ch}
+.acct .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.acct .gbtn{display:inline-flex;align-items:center;gap:8px}
+.acct details{margin-top:10px;font-size:.92rem;color:var(--muted)}
+.acct details summary{cursor:pointer;font-weight:700;color:var(--ink)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .confirm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 
@@ -335,6 +341,13 @@ footer .grid{gap:10px}
         <button class="btn line small" type="button" id="clr-no">Keep everything</button>
       </div>
       <p class="status-msg" id="tool-msg" role="status" aria-live="polite"></p>
+      <div class="acct" id="acct" hidden>
+        <p class="eyebrow">Keep your progress on every device</p>
+        <p style="margin-top:6px">Sign in free, if you like. It is only there so your badges, logs and notes follow you to your phone and your computer. You can keep training without it.</p>
+        <div id="acct-out"></div>
+        <p class="status-msg" id="acct-msg" role="status" aria-live="polite"></p>
+        <details><summary>What is stored if you sign in</summary><p style="margin-top:6px">Your name and email address from your Google sign-in, and a copy of what you tick and write on this page, so it can load on your other devices. It is kept with Google Firebase. It is never sold, never shared and never used for advertising, and it is used for nothing else. Signing in is free. Delete my saved copy removes your copy and your sign-in record. Your videos are never uploaded.</p></details>
+      </div>
     </div>
     <div class="panel badges-panel" id="badges">
       <div class="badges-head"><div><p class="eyebrow">My badges</p><h3 style="margin-top:4px">Every badge is earned at the table</h3></div><p class="muted tab-num" id="badge-count"></p></div>
@@ -867,7 +880,7 @@ let progTimer=null;
 const WORK=/^ptr-(done|dnotes|secnotes|week-\d+|notes|log|doubt-steps|doubt-facts|doubt-log|quiz|if-a|if-b|letter)$/;
 function dayStr(t){t=t||new Date();return t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}
 function markDay(){try{const a=JSON.parse(localStorage.getItem("ptr-days")||"[]"),d=dayStr();if(!a.includes(d)){a.push(d);localStorage.setItem("ptr-days",JSON.stringify(a))}}catch(e){}}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(WORK.test(k))markDay();clearTimeout(progTimer);progTimer=setTimeout(()=>{try{renderProgress()}catch(e){}},250)}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(WORK.test(k))markDay();try{if(window.__trSaved&&k.startsWith("ptr-"))window.__trSaved(k)}catch(e){}clearTimeout(progTimer);progTimer=setTimeout(()=>{try{renderProgress()}catch(e){}},250)}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -1533,7 +1546,7 @@ $("#bk-file").addEventListener("change",e=>{
 });
 $("#clr-ask").addEventListener("click",()=>{$("#clr-confirm").hidden=false;$("#clr-yes").focus()});
 $("#clr-no").addEventListener("click",()=>{$("#clr-confirm").hidden=true;msg("Nothing was cleared.")});
-$("#clr-yes").addEventListener("click",()=>{try{myKeys().forEach(k=>localStorage.removeItem(k));localStorage.setItem("ptr-cleared","1")}catch(e){}location.reload()});
+$("#clr-yes").addEventListener("click",()=>{Promise.resolve(window.__trBeforeClear?window.__trBeforeClear():0).catch(()=>{}).then(()=>{try{myKeys().forEach(k=>localStorage.removeItem(k));localStorage.setItem("ptr-cleared","1")}catch(e){}location.reload()})});
 
 /* ---------- FOLDS ---------- */
 document.querySelectorAll("h3[data-q]").forEach(h=>{const p=h.closest(".panel");if(!p)return;const d=document.createElement("details");d.className=p.className+" fold";const st=p.getAttribute("style");if(st)d.setAttribute("style",st);const s=document.createElement("summary");s.innerHTML=`<span class="q">${esc(h.dataset.q)}</span><span class="topic">${esc(h.textContent)}</span>`;h.remove();d.appendChild(s);while(p.firstChild)d.appendChild(p.firstChild);p.replaceWith(d)});
@@ -1544,6 +1557,81 @@ try{
   if(localStorage.getItem("ptr-cleared")){localStorage.removeItem("ptr-cleared");msg("Everything is cleared from this device.")}
   localStorage.setItem("ptr-last-visit",JSON.stringify(new Date().toISOString()));
 }catch(e){}
+})();
+</script>
+<script>
+/* ---------- OPTIONAL FREE SIGN-IN (Google, Firebase) ---------- */
+(function(){
+/* Paste the web app settings from the Firebase console here. Until they are filled in, the sign-in box stays hidden and nothing changes. */
+const FB={apiKey:"",authDomain:"",projectId:"",appId:""};
+const V="13.5.1";
+const box=document.getElementById("acct");
+if(!box)return;
+if(!(FB.apiKey&&FB.projectId)&&!window.__TR_FB)return;
+box.hidden=false;
+const dev=document.querySelector(".device");if(dev)dev.innerHTML="<b>Your progress, notes and badges stay on this device</b>, unless you choose to sign in below. Nothing you tick or write is sent anywhere otherwise, and there is no sign up needed. You can also move them with a backup file.";
+const $=id=>document.getElementById(id),out=$("acct-out"),m=$("acct-msg");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=(t,bad)=>{m.textContent=t;m.classList.toggle("bad",!!bad)};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const SKIP=/^ptr-(restored|cleared|last-visit|test)$/;
+const WORKK=/^ptr-(done|dnotes|secnotes|week-\d+|weeks-\d+|notes|log|doubt-steps|doubt-facts|doubt-log|quiz|if-a|if-b|letter|name)$/;
+function localData(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("ptr-")&&!SKIP.test(k))o[k]=localStorage.getItem(k)}return o}
+function hasWork(d){return Object.keys(d||{}).some(k=>WORKK.test(k)&&d[k]&&!["{}","[]",'""',"0","false"].includes(d[k]))}
+let fb=null,user=null,timer=null,holding=false;
+const pending=ls.get("tr-msg");if(pending){ls.del("tr-msg");say(pending)}
+async function makeFB(){
+  if(window.__TR_FB)return window.__TR_FB;
+  const base="https://www.gstatic.com/firebasejs/"+V+"/";
+  const [A,U,S]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+  const app=A.initializeApp(FB),auth=U.getAuth(app),db=S.getFirestore(app),prov=new U.GoogleAuthProvider();
+  const ref=uid=>S.doc(db,"players",uid);
+  return {
+    onUser:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,name:u.displayName||"",email:u.email||""}:null)),
+    signIn:()=>U.signInWithPopup(auth,prov),
+    signOut:()=>U.signOut(auth),
+    load:async uid=>{const s=await S.getDoc(ref(uid));return s.exists()?s.data():null},
+    save:(uid,data,savedAt)=>S.setDoc(ref(uid),{data,savedAt}),
+    remove:async uid=>{await S.deleteDoc(ref(uid));try{await U.deleteUser(auth.currentUser)}catch(e){if(e&&e.code==="auth/requires-recent-login"){await U.reauthenticateWithPopup(auth.currentUser,prov);await U.deleteUser(auth.currentUser)}else throw e}}
+  };
+}
+function viewOut(){out.innerHTML=`<div class="row"><button class="btn small gbtn" type="button" id="acct-in"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in free with Google</button></div>`}
+function viewIn(){out.innerHTML=`<p style="margin-top:10px">Signed in as <b>${esc(user.name||user.email)}</b>${user.name&&user.email?` (${esc(user.email)})`:""}. Your progress saves to your account as you train.</p><div class="row"><button class="btn line small" type="button" id="acct-outbtn">Sign out</button><button class="btn warn small" type="button" id="acct-del">Delete my saved copy</button></div><div class="row" id="acct-delc" hidden><span>This removes your saved copy and your sign-in record. This device keeps its own progress.</span><button class="btn warn small" type="button" id="acct-dely">Yes, delete my saved copy</button><button class="btn line small" type="button" id="acct-deln">Keep it</button></div>`}
+function viewAsk(){holding=true;out.innerHTML=`<p style="margin-top:10px">This device and your account both have progress saved. Which should you keep?</p><div class="row"><button class="btn small" type="button" id="acct-usecloud">Use my account progress</button><button class="btn line small" type="button" id="acct-usedev">Keep this device and save it to my account</button></div>`;say("")}
+async function push(){
+  if(!user||holding)return;const t=Date.now();
+  try{await fb.save(user.uid,localData(),t);ls.set("tr-sync-at",String(t));ls.set("tr-sync-uid",user.uid);ls.del("tr-dirty");say("Saved to your account.")}
+  catch(e){say("Your account could not be reached just now. Your progress is still safe on this device.",true)}
+}
+function apply(cloud){
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("ptr-")&&!SKIP.test(k))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));
+    Object.entries(cloud.data||{}).forEach(([k,v])=>{if(typeof k==="string"&&k.startsWith("ptr-")&&!SKIP.test(k)&&typeof v==="string")localStorage.setItem(k,v)});
+    ls.set("tr-sync-at",String(cloud.savedAt||Date.now()));ls.set("tr-sync-uid",user.uid);ls.del("tr-dirty");ls.set("tr-msg","Your account progress is loaded on this device.")}catch(e){}
+  location.reload();
+}
+async function reconcile(){
+  let cloud;try{cloud=await fb.load(user.uid)}catch(e){say("Your account could not be reached just now. Your progress is still safe on this device.",true);return}
+  const local=localData(),same=ls.get("tr-sync-uid")===user.uid,at=+ls.get("tr-sync-at")||0,dirty=ls.get("tr-dirty")==="1";
+  if(!cloud||!hasWork(cloud.data)){if(hasWork(local))await push();else say("Signed in. Your progress will save to your account as you train.");return}
+  if(!hasWork(local)){apply(cloud);return}
+  if(same){if((cloud.savedAt||0)>at){if(dirty)viewAsk();else apply(cloud)}else if(dirty)await push();else if(!pending)say("Your progress is up to date.");return}
+  viewAsk();
+}
+window.__trSaved=()=>{ls.set("tr-dirty","1");if(user&&!holding){clearTimeout(timer);timer=setTimeout(push,2500)}};
+window.__trBeforeClear=async()=>{if(user&&fb){clearTimeout(timer);try{await fb.signOut()}catch(e){}}["tr-sync-at","tr-sync-uid","tr-dirty"].forEach(ls.del)};
+out.addEventListener("click",async e=>{
+  const id=e.target.closest("button")&&e.target.closest("button").id;if(!id)return;
+  if(id==="acct-in"){say("Opening Google sign-in.");try{await fb.signIn()}catch(err){say(err&&err.code==="auth/popup-blocked"?"Your browser blocked the sign-in window. Allow pop-ups for this page and try again.":err&&err.code==="auth/popup-closed-by-user"?"Sign-in was closed. You can try again any time.":"Sign-in did not work just now. Please try again.",true)}}
+  else if(id==="acct-outbtn"){clearTimeout(timer);if(ls.get("tr-dirty")==="1")await push();try{await fb.signOut()}catch(err){}say("Signed out. Your progress stays on this device.")}
+  else if(id==="acct-del"){$("acct-delc").hidden=false}
+  else if(id==="acct-deln"){$("acct-delc").hidden=true}
+  else if(id==="acct-dely"){try{clearTimeout(timer);await fb.remove(user.uid);["tr-sync-at","tr-sync-uid","tr-dirty"].forEach(ls.del);say("Your saved copy and sign-in record are deleted. This device keeps its own progress.")}catch(err){say("That did not work just now. Please try again.",true)}}
+  else if(id==="acct-usecloud"){holding=false;try{apply(await fb.load(user.uid))}catch(err){say("Your account could not be reached just now.",true)}}
+  else if(id==="acct-usedev"){holding=false;viewIn();await push()}
+});
+
+viewOut();
+makeFB().then(f=>{fb=f;fb.onUser(u=>{user=u;if(u){viewIn();reconcile()}else{holding=false;viewOut()}})}).catch(()=>{box.hidden=true});
 })();
 </script>
 </body>
