@@ -434,6 +434,12 @@ footer .grid{gap:10px}
       </details>
     </div>
     <p class="credit" style="margin-top:14px">These four tools come from published research, not from the book.</p>
+    <div class="panel" id="why" style="margin-top:16px">
+      <p class="eyebrow">The brain science</p>
+      <h3 style="margin-top:4px">Why this works</h3>
+      <ul style="margin:8px 0 0;padding-left:20px"><li style="margin-top:10px"><b>Pressure.</b> In a brain scan study with money on the line, very large rewards made a well practiced movement worse, and the drop matched how much each person feared losing. <span class="credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3437564" rel="noopener" target="_blank">Chib and colleagues, Neuron, 2012.</a></span></li><li style="margin-top:10px"><b>Talking to yourself by name.</b> Speaking to yourself by your own name calmed the brain's emotional response within about a second, with no extra mental effort. <span class="credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5495792" rel="noopener" target="_blank">Moser and colleagues, Scientific Reports, 2017.</a></span></li><li style="margin-top:10px"><b>Writing down what you feel.</b> Putting a feeling into words lowered activity in the amygdala, a brain area tied to threat, and raised activity in a calming area at the front of the brain. <span class="credit"><a href="https://sites.lifesci.ucla.edu/psych-sanlab/wp-content/uploads/sites/31/2016/03/Lieberman_2007_PsychScience.pdf" rel="noopener" target="_blank">Lieberman and colleagues, Psychological Science, 2007.</a></span></li><li style="margin-top:10px"><b>Practice, then sleep.</b> A practiced finger sequence got about 20 percent faster after a night of sleep, with no gain after the same hours awake. <span class="credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC202318" rel="noopener" target="_blank">Walker and colleagues, Neuron, 2002.</a></span></li><li style="margin-top:10px"><b>Slow breathing.</b> A review of 15 studies linked breathing slower than 10 breaths a minute with steadier heart rhythms and less anxiety. The studies were small. <span class="credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6137615" rel="noopener" target="_blank">Zaccaro and colleagues, Frontiers in Human Neuroscience, 2018.</a></span></li></ul>
+      <p class="credit" style="margin-top:12px">These are studies of people in general, not of pool players. No brain studies on pool itself were found.</p>
+    </div>
   </div>
 </section>
 
@@ -1569,7 +1575,7 @@ const box=document.getElementById("acct");
 if(!box)return;
 if(!(FB.apiKey&&FB.projectId)&&!window.__TR_FB)return;
 box.hidden=false;
-const dev=document.querySelector(".device");if(dev)dev.innerHTML="<b>Your progress, notes and badges stay on this device</b>, unless you choose to sign in below. Nothing you tick or write is sent anywhere otherwise, and there is no sign up needed. You can also move them with a backup file.";
+const dev=document.querySelector(".device");if(dev)dev.innerHTML="<b>Without signing in, your progress, notes and badges stay on this device only.</b> Signing in below is optional. If you sign in, a copy is saved online so it follows you to your other devices, and you can delete it any time. You can also move them with a backup file.";
 const $=id=>document.getElementById(id),out=$("acct-out"),m=$("acct-msg");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const say=(t,bad)=>{m.textContent=t;m.classList.toggle("bad",!!bad)};
