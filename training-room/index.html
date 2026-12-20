@@ -69,6 +69,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .btn.ghost{background:transparent;border-color:var(--hero-muted);color:var(--hero-ink)}
 .btn.line{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.small{padding:6px 12px;font-size:.92rem}
+.btn.big{font-size:1.15rem;padding:14px 28px}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:.98rem;color:var(--hero-muted)}
+.hero-links a{color:var(--hero-ink);font-weight:700;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.start-here{margin-top:16px;padding:16px;border-radius:8px;background:var(--surface-2)}
+.start-here ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px}
+.start-here a{font-weight:700}
+.fresh #rank,.fresh #stats,.fresh .bar,.fresh #bar-label,.fresh #next-up{display:none}
+#progress:not(.fresh) .start-here{display:none}
+.badge-more{margin-top:12px}
+.badge-more>summary{cursor:pointer;font-weight:700;color:var(--chalk);min-height:44px;display:flex;align-items:center;list-style:none}
+.badge-more>summary::-webkit-details-marker{display:none}
+.badge-more>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border:2px solid currentColor;border-radius:50%;font-size:.95rem;line-height:1}
+.badge-more[open]>summary::before{content:"\2212"}
+.nav-more{position:absolute;top:0;right:0;bottom:1px;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;background:linear-gradient(to right,rgba(255,255,255,0),var(--surface) 60%);color:var(--muted);font-size:1.4rem;font-weight:700;pointer-events:none;transition:opacity .2s}
+.nav.at-end .nav-more{opacity:0}
+@media (min-width:1000px){.nav-more{display:none}}
+@media (max-width:820px){.nav a{min-height:44px;display:inline-flex;align-items:center}.chip{min-height:44px}.btn.small{min-height:44px}}
 .btn.warn{background:transparent;border-color:var(--warn);color:var(--warn)}
 .rail{height:14px;background:
   radial-gradient(circle at center, var(--diamond) 0 3px, transparent 3.5px) 0 50%/calc(100%/8) 14px repeat-x, #3b2a17}
@@ -311,12 +328,9 @@ footer .grid{gap:10px}
     <h1><span>Just you and the table.</span>Nothing else matters.</h1>
     <p class="lede">Start where you are. Pick your level, do one session at a time, and treat every miss as information, not a verdict. Daily and weekly drills for 300, 400 and 500 Fargo players, and the mental routines from the book, for players on their own and on a team, plus a four week program for self-doubt.</p>
     <div class="cta">
-      <a class="btn" href="#plans">Find your plan</a>
-      <a class="btn ghost" href="#progress">My progress</a>
-      <a class="btn ghost" href="#doubt">Beat self-doubt</a>
-      <a class="btn ghost" href="#quiz">Take the personality quiz</a>
-      <a class="btn ghost" href="#matchday">Playing today?</a>
+      <a class="btn big" href="#plans">Find your plan</a>
     </div>
+    <p class="hero-links"><span>Or go to</span> <a href="#progress">My progress</a> <a href="#doubt">Beat self-doubt</a> <a href="#quiz">Personality quiz</a> <a href="#matchday">Playing today?</a></p>
     </div>
     <figure class="hero-cover">
       <img src="../covers/pool.jpg" width="440" height="704" alt="Cover of the book Pool: The Mental Game Is 80% by Christian Lawson">
@@ -327,6 +341,7 @@ footer .grid{gap:10px}
 </header>
 
 <nav class="nav" aria-label="Sections">
+  <span class="nav-more" aria-hidden="true">&rsaquo;</span>
   <div class="wrap">
     <a href="#progress">My Progress</a><a href="#badges">Badges</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#doubt">Beat Self-Doubt</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
   </div>
@@ -339,6 +354,14 @@ footer .grid{gap:10px}
     <div class="panel progress-panel">
       <p class="eyebrow">My progress</p>
       <p class="welcome" id="welcome"></p>
+      <div class="start-here">
+        <p class="kicker">Start here. Three steps to your first badge.</p>
+        <ol>
+          <li><a href="#plans">Pick your level</a> in the training plan. Choose the Fargo rating closest to yours.</li>
+          <li><a href="#drills">Run one drill</a> from the library and tick it off. That earns your first badge.</li>
+          <li><a href="#numbers">Log one number</a> or write one note on how it went. Your progress shows here from then on.</li>
+        </ol>
+      </div>
       <div class="rank" id="rank"></div>
       <div class="stats" id="stats"></div>
       <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
@@ -366,9 +389,12 @@ footer .grid{gap:10px}
     </div>
     <div class="panel badges-panel" id="badges">
       <div class="badges-head"><div><p class="eyebrow">My badges</p><h3 style="margin-top:4px">Every badge is earned at the table</h3></div><p class="muted tab-num" id="badge-count"></p></div>
-      <p class="muted" style="margin-top:6px">Badges are earned by doing the work: running drills, finishing weeks, logging your numbers and writing things down. Grey badges show what is still ahead and how far along you are.</p>
+      <p class="muted" style="margin-top:6px">Badges are earned by doing the work: running drills, finishing weeks, logging your numbers and writing things down.</p>
       <p class="next-up" id="next-up"></p>
+      <details class="badge-more" id="badge-more"><summary id="badge-sum">See all badges</summary>
+      <p class="muted" style="margin-top:4px">Grey badges show what is still ahead and how far along you are.</p>
       <div id="badge-shelf"></div>
+      </details>
     </div>
   </div>
 </section>
@@ -1537,6 +1563,8 @@ function renderRewards(){
   /* shelf */
   const n=Object.keys(have).filter(k=>BADGES.some(b=>b.id===k)).length;
   $("#badge-count").textContent=n+" of "+BADGES.length+" badges earned";
+  $("#badge-sum").textContent="See all "+BADGES.length+" badges";
+  $("#progress").classList.toggle("fresh",pts===0&&n===0);
   let best=null,br=-1;BADGES.forEach(b=>{if(have[b.id])return;const [h,nn]=b.f(c);const r=Math.min(h,nn)/nn;if(r>br){br=r;best=[b,h,nn]}});
   $("#next-up").innerHTML=best?`<b>Closest badge:</b> ${esc(best[0].n)}. ${esc(best[0].t)} You are at ${Math.min(best[1],best[2])} of ${best[2]}.`:"Every badge earned. That is a season of real work.";
   $("#badge-shelf").innerHTML=GROUPS.map(G=>{const bs=BADGES.filter(b=>b.g===G[0]);const got=bs.filter(b=>have[b.id]).length;
@@ -1573,6 +1601,10 @@ $("#clr-yes").addEventListener("click",()=>{Promise.resolve(window.__trBeforeCle
 document.querySelectorAll("h3[data-q]").forEach(h=>{const p=h.closest(".panel");if(!p)return;const d=document.createElement("details");d.className=p.className+" fold";const st=p.getAttribute("style");if(st)d.setAttribute("style",st);const s=document.createElement("summary");s.innerHTML=`<span class="q">${esc(h.dataset.q)}</span><span class="topic">${esc(h.textContent)}</span>`;h.remove();d.appendChild(s);while(p.firstChild)d.appendChild(p.firstChild);p.replaceWith(d)});
 
 renderFilters();renderDrills();renderPlan();renderProgress();
+(function(){const nav=document.querySelector(".nav"),w=nav&&nav.querySelector(".wrap");if(!w)return;
+  const f=()=>nav.classList.toggle("at-end",w.scrollLeft+w.clientWidth>=w.scrollWidth-4);w.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);f();})();
+function openBadges(){if(location.hash==="#badges"){const d=$("#badge-more");if(d)d.open=true}}
+window.addEventListener("hashchange",openBadges);openBadges();
 try{
   if(localStorage.getItem("ptr-restored")){localStorage.removeItem("ptr-restored");msg("Your backup is restored. Your progress and notes are back.")}
   if(localStorage.getItem("ptr-cleared")){localStorage.removeItem("ptr-cleared");msg("Everything is cleared from this device.")}
