@@ -104,6 +104,29 @@ ol.steps,ul.plain{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 .status-msg{font-size:.92rem;margin-top:10px;color:var(--good);font-weight:700}
 .status-msg.bad{color:var(--warn)}
+.rank{display:grid;gap:6px;margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--surface-2)}
+.rank-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.rank-name{font-size:1.25rem;font-weight:700;color:var(--cloth)}
+.rank .bar{margin-top:4px}
+.badges-panel{margin-top:16px}
+.badges-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.next-up{margin-top:8px;color:var(--muted)}
+.bgroup{margin-top:18px}
+.bgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-top:8px}
+.badge{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-width:0}
+.badge svg{width:44px;height:44px;display:block}
+.badge b{display:block;font-size:.98rem;line-height:1.2}
+.badge span{display:block;font-size:.84rem;color:var(--muted);line-height:1.3}
+.badge.locked b{color:var(--muted)}
+.badge .mini{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:5px}
+.badge .mini i{display:block;height:100%;background:var(--muted)}
+.badge.new{outline:2px solid var(--brass)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;background:var(--hero-bg);color:var(--hero-ink);box-shadow:0 12px 30px rgba(0,0,0,.3);animation:toastIn .35s ease-out}
+.toast svg{width:40px;height:40px;flex:none}
+.toast p{margin:0;font-size:.95rem}
+.toast p b{color:var(--diamond)}
+.toast button{margin-left:auto;background:none;border:1px solid var(--hero-muted);color:var(--hero-ink);border-radius:8px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .confirm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 
 /* Notes boxes */
@@ -284,7 +307,7 @@ footer .grid{gap:10px}
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a href="#progress">My Progress</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#doubt">Beat Self-Doubt</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
+    <a href="#progress">My Progress</a><a href="#badges">Badges</a><a href="#plans">Plans</a><a href="#mindset">Before and After</a><a href="#doubt">Beat Self-Doubt</a><a href="#drills">Drills</a><a href="#quiz">Quiz</a><a href="#solo">Solo Mind</a><a href="#team">Team Mind</a><a href="#pressure">Pressure</a><a href="#slump">Slump Check</a><a href="#yourturn">Your Turn</a><a href="#coaching">Work Together</a>
   </div>
 </nav>
 
@@ -295,10 +318,11 @@ footer .grid{gap:10px}
     <div class="panel progress-panel">
       <p class="eyebrow">My progress</p>
       <p class="welcome" id="welcome"></p>
+      <div class="rank" id="rank"></div>
       <div class="stats" id="stats"></div>
       <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
       <p class="muted" id="bar-label" style="font-size:.9rem;margin-top:6px"></p>
-      <p class="device"><b>Your progress and notes stay on this device only.</b> They are saved in this browser, on this phone or computer. Nothing you tick or write is sent to anyone, and there is no sign up. To move them to another device, save a backup file here and open it there.</p>
+      <p class="device"><b>Your progress, notes and badges stay on this device only.</b> They are saved in this browser, on this phone or computer. Nothing you tick or write is sent to anyone, and there is no sign up. To move them to another device, save a backup file here and open it there.</p>
       <div class="tools">
         <button class="btn line small" type="button" id="bk-save">Save a backup file</button>
         <button class="btn line small" type="button" id="bk-load">Open a backup file</button>
@@ -312,8 +336,15 @@ footer .grid{gap:10px}
       </div>
       <p class="status-msg" id="tool-msg" role="status" aria-live="polite"></p>
     </div>
+    <div class="panel badges-panel" id="badges">
+      <div class="badges-head"><div><p class="eyebrow">My badges</p><h3 style="margin-top:4px">Every badge is earned at the table</h3></div><p class="muted tab-num" id="badge-count"></p></div>
+      <p class="muted" style="margin-top:6px">Badges are earned by doing the work: running drills, finishing weeks, logging your numbers and writing things down. Grey badges show what is still ahead and how far along you are.</p>
+      <p class="next-up" id="next-up"></p>
+      <div id="badge-shelf"></div>
+    </div>
   </div>
 </section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- PLANS -->
 <section id="plans">
@@ -833,7 +864,10 @@ footer .grid{gap:10px}
 let canSave=true;
 try{const t="ptr-test";localStorage.setItem(t,"1");localStorage.removeItem(t)}catch(e){canSave=false}
 let progTimer=null;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}clearTimeout(progTimer);progTimer=setTimeout(()=>{try{renderProgress()}catch(e){}},250)}};
+const WORK=/^ptr-(done|dnotes|secnotes|week-\d+|notes|log|doubt-steps|doubt-facts|doubt-log|quiz|if-a|if-b|letter)$/;
+function dayStr(t){t=t||new Date();return t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()}
+function markDay(){try{const a=JSON.parse(localStorage.getItem("ptr-days")||"[]"),d=dayStr();if(!a.includes(d)){a.push(d);localStorage.setItem("ptr-days",JSON.stringify(a))}}catch(e){}}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(WORK.test(k))markDay();clearTimeout(progTimer);progTimer=setTimeout(()=>{try{renderProgress()}catch(e){}},250)}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -1350,6 +1384,130 @@ function renderProgress(){
   const pct=Math.round(drillsDone/D.length*100);
   $("#bar-fill").style.width=pct+"%";
   $("#bar-label").textContent=pct+"% of the drill library run so far.";
+  try{renderRewards()}catch(e){}
+}
+
+
+/* ---------- REWARDS: RANKS, STREAKS AND BADGES ---------- */
+const DAYMS=864e5;
+function dnum(s){const p=String(s||"").split("-");if(p.length!==3)return null;const n=Date.UTC(+p[0],+p[1]-1,+p[2])/DAYMS;return isNaN(n)?null:n}
+function trainingDays(){
+  const set=new Set(store.get("ptr-days",[]));
+  Object.values(store.get("ptr-done",{})).forEach(v=>{if(typeof v==="string")set.add(v)});
+  Object.values(store.get("ptr-doubt-steps",{})).forEach(v=>{if(typeof v==="string")set.add(v)});
+  Object.values(store.get("ptr-log",{})).forEach(a=>{if(Array.isArray(a))a.forEach(e=>e&&e.d&&set.add(e.d))});
+  store.get("ptr-doubt-facts",[]).forEach(e=>e&&e.d&&set.add(e.d));
+  store.get("ptr-doubt-log",[]).forEach(e=>e&&e.d&&set.add(e.d));
+  return [...set].map(dnum).filter(n=>n!==null).sort((a,b)=>a-b).filter((n,i,a)=>i===0||n!==a[i-1]);
+}
+const wk=n=>Math.floor((n+3)/7);
+function weekStreaks(days){
+  const weeks=[...new Set(days.map(wk))].sort((a,b)=>a-b);
+  let best=0,run=0,prev=null;weeks.forEach(w=>{run=(prev!==null&&w===prev+1)?run+1:1;if(run>best)best=run;prev=w});
+  const now=wk(dnum(dayStr()));let cur=0;
+  if(weeks.length){const last=weeks[weeks.length-1];if(last===now||last===now-1){cur=1;for(let i=weeks.length-1;i>0&&weeks[i-1]===weeks[i]-1;i--)cur++}}
+  return {cur,best,thisWeek:weeks.includes(now)};
+}
+function rewardCtx(){
+  const dm=store.get("ptr-done",{});
+  const drills=D.filter(d=>dm[d.id]).length,team=TEAM.filter(d=>dm[d.id]).length;
+  const cats={};D.forEach(d=>{const c=cats[d.c]=cats[d.c]||[0,0];c[1]++;if(dm[d.id])c[0]++});
+  const lv={};["300","400","500"].forEach(l=>{const wd=Object.values(store.get("ptr-week-"+l,{})).filter(Boolean).length;lv[l]={days:wd,weeks:(+store.get("ptr-weeks-"+l,0)||0)+(wd===7?1:0)}});
+  const planDays=lv["300"].days+lv["400"].days+lv["500"].days,fullWeeks=lv["300"].weeks+lv["400"].weeks+lv["500"].weeks;
+  const lg=store.get("ptr-log",{});let nums=0,improved=0;LOGM.forEach(M=>{const a=Array.isArray(lg[M.k])?lg[M.k]:[];nums+=a.length;if(a.length>=2){const f=a[0].v,l=a[a.length-1].v;if(M.up?l>f:l<f)improved=1}});
+  const ds=store.get("ptr-doubt-steps",{}),dweek=DW.map(w=>w.s.filter(([id])=>ds[id]).length);
+  const facts=store.get("ptr-doubt-facts",[]),answeredFacts=facts.filter(x=>x&&x.fact).length;
+  const dlog=store.get("ptr-doubt-log",[]);const rate=dlog.slice().reverse().filter(x=>x&&x.of).map(x=>x.made/x.of);
+  const trend=rate.length>=6&&avg(rate.slice(-3))>avg(rate.slice(0,3))?1:0;
+  const notesN=Object.keys(store.get("ptr-secnotes",{})).length+Object.keys(store.get("ptr-dnotes",{})).length+facts.length;
+  const ans=answered(),quiz=quizTypes().length?1:0;
+  const ready=["ptr-name","ptr-if-a","ptr-if-b"].every(k=>String(store.get(k,"")||"").trim())?1:0;
+  const days=trainingDays();let comeback=0;for(let i=1;i<days.length;i++)if(days[i]-days[i-1]>=14)comeback=1;
+  const st=weekStreaks(days);
+  return {drills,team,cats,lv,planDays,fullWeeks,nums,improved,dweek,dsteps:Object.keys(ds).length,answeredFacts,dlogN:dlog.length,trend,notesN,ans,quiz,ready,days:days.length,comeback,st};
+}
+const GROUPS=[["drills","The drill library",1,"#e0b21f"],["plan","Your training plan",2,"#2a5bd7"],["numbers","Your numbers",3,"#c8372d"],["doubt","Beat Self-Doubt",4,"#6a3fa0"],["mind","Reflection and the mental game",5,"#e2731b"],["habit","Showing up",6,"#1f8a4c"],["team","Partner work",7,"#7a2530"]];
+const CAT_NAMES={"Stroke and Routine":"Stroke and Routine Complete","Speed and Position":"Speed and Position Complete","Safety and Break":"Safety and Break Complete","Physics":"Physics Complete","Practice Design":"Practice Design Complete","Pressure":"Pressure Complete","Mental":"Mental Drills Complete"};
+const BADGES=[
+ {id:"drill-1",g:"drills",n:"First Rack",t:"Run your first drill.",f:c=>[c.drills,1]},
+ {id:"drill-10",g:"drills",n:"Ten Down",t:"Run 10 drills.",f:c=>[c.drills,10]},
+ {id:"drill-25",g:"drills",n:"Twenty Five Deep",t:"Run 25 drills.",f:c=>[c.drills,25]},
+ {id:"drill-50",g:"drills",n:"Fifty Drills",t:"Run 50 drills.",f:c=>[c.drills,50]}
+].concat(Object.keys(CAT_NAMES).map(k=>({id:"cat-"+k.toLowerCase().replace(/[^a-z]+/g,"-"),g:"drills",n:CAT_NAMES[k],t:"Run every "+k+" drill.",f:c=>c.cats[k]||[0,1]})),[
+ {id:"drill-all",g:"drills",n:"The Full Library",t:"Run every drill in the library.",ball:8,f:c=>[c.drills,D.length]},
+ {id:"plan-day",g:"plan",n:"Day One",t:"Tick off your first day on a plan.",f:c=>[c.planDays+c.fullWeeks*7,1]},
+ {id:"plan-week",g:"plan",n:"Full Week",t:"Finish all seven days of a plan week.",f:c=>[c.fullWeeks,1]},
+ {id:"plan-month",g:"plan",n:"A Month of Work",t:"Finish four full plan weeks.",f:c=>[c.fullWeeks,4]},
+ {id:"plan-400",g:"plan",n:"Purpose Week",t:"Finish a full week on the 400 plan.",f:c=>[c.lv["400"].weeks,1]},
+ {id:"plan-500",g:"plan",n:"Pressure Week",t:"Finish a full week on the 500 plan.",f:c=>[c.lv["500"].weeks,1]},
+ {id:"num-1",g:"numbers",n:"Baseline Set",t:"Log your first number.",f:c=>[c.nums,1]},
+ {id:"num-up",g:"numbers",n:"Climbing",t:"Beat your first number on any test.",f:c=>[c.improved,1]},
+ {id:"num-10",g:"numbers",n:"Record Keeper",t:"Log 10 numbers.",f:c=>[c.nums,10]},
+ {id:"num-30",g:"numbers",n:"The Long Record",t:"Log 30 numbers.",f:c=>[c.nums,30]},
+ {id:"doubt-w1",g:"doubt",n:"Written Down",t:"Finish week one of the self-doubt program.",f:c=>[c.dweek[0],3]},
+ {id:"doubt-w2",g:"doubt",n:"Evidence Collected",t:"Finish week two of the self-doubt program.",f:c=>[c.dweek[1],3]},
+ {id:"doubt-w3",g:"doubt",n:"Camera On",t:"Finish week three of the self-doubt program.",f:c=>[c.dweek[2],3]},
+ {id:"doubt-w4",g:"doubt",n:"Before You Felt Ready",t:"Finish week four of the self-doubt program.",f:c=>[c.dweek[3],3]},
+ {id:"doubt-all",g:"doubt",n:"Proved It",t:"Finish all four weeks of the self-doubt program.",ball:8,f:c=>[c.dsteps,DSTEPS]},
+ {id:"doubt-fact",g:"doubt",n:"Doubt Answered",t:"Answer a doubt with a fact from your record.",f:c=>[c.answeredFacts,1]},
+ {id:"dlog-5",g:"doubt",n:"Five Sessions Logged",t:"Add 5 entries to your progress log.",f:c=>[c.dlogN,5]},
+ {id:"dlog-20",g:"doubt",n:"Twenty Sessions Logged",t:"Add 20 entries to your progress log.",f:c=>[c.dlogN,20]},
+ {id:"dlog-trend",g:"doubt",n:"Feelings Became Facts",t:"Make more in your last three logged sessions than in your first three.",f:c=>[c.trend,1]},
+ {id:"yt-1",g:"mind",n:"First Answer",t:"Answer your first Your Turn prompt.",f:c=>[c.ans,1]},
+ {id:"yt-8",g:"mind",n:"Halfway Honest",t:"Answer 8 Your Turn prompts.",f:c=>[c.ans,8]},
+ {id:"yt-all",g:"mind",n:"Every Question Answered",t:"Answer every Your Turn prompt.",f:c=>[c.ans,PR.length]},
+ {id:"quiz",g:"mind",n:"Know Yourself",t:"Find your pool personality in the quiz.",f:c=>[c.quiz,1]},
+ {id:"ready",g:"mind",n:"Match Ready",t:"Write your name and both if then plans in Before and After.",f:c=>[c.ready,1]},
+ {id:"notes-5",g:"mind",n:"Note Taker",t:"Save 5 notes anywhere on the page.",f:c=>[c.notesN,5]},
+ {id:"notes-20",g:"mind",n:"The Notebook",t:"Save 20 notes anywhere on the page.",f:c=>[c.notesN,20]},
+ {id:"days-5",g:"habit",n:"Five Training Days",t:"Train on 5 different days.",f:c=>[c.days,5]},
+ {id:"days-20",g:"habit",n:"Twenty Training Days",t:"Train on 20 different days.",f:c=>[c.days,20]},
+ {id:"days-50",g:"habit",n:"Fifty Training Days",t:"Train on 50 different days.",f:c=>[c.days,50]},
+ {id:"streak-2",g:"habit",n:"Two Weeks Running",t:"Train in 2 weeks in a row.",f:c=>[c.st.best,2]},
+ {id:"streak-4",g:"habit",n:"Four Weeks Running",t:"Train in 4 weeks in a row.",f:c=>[c.st.best,4]},
+ {id:"streak-8",g:"habit",n:"Eight Weeks Running",t:"Train in 8 weeks in a row.",f:c=>[c.st.best,8]},
+ {id:"streak-12",g:"habit",n:"A Season of Work",t:"Train in 12 weeks in a row.",ball:8,f:c=>[c.st.best,12]},
+ {id:"comeback",g:"habit",n:"Came Back",t:"Return to training after two weeks or more away.",f:c=>[c.comeback,1]},
+ {id:"team-1",g:"team",n:"Practice Partner",t:"Run your first partner exercise.",f:c=>[c.team,1]},
+ {id:"team-4",g:"team",n:"Good Teammate",t:"Run 4 partner exercises.",f:c=>[c.team,4]},
+ {id:"team-all",g:"team",n:"Team Player",t:"Run every partner exercise.",f:c=>[c.team,TEAM.length]}
+]);
+const RANKS=[[0,"Newcomer"],[50,"Regular"],[150,"League Player"],[350,"Contender"],[700,"Tournament Player"],[1200,"Master of the Routine"]];
+function points(c){return c.drills*10+c.team*10+(c.planDays+c.fullWeeks*7)*3+c.ans*10+c.nums*5+c.dsteps*10+c.dlogN*5+c.answeredFacts*5+Math.min(c.notesN,40)*2+c.quiz*10+c.ready*10}
+function rankOf(p){let i=0;RANKS.forEach((r,j)=>{if(p>=r[0])i=j});return i}
+function ball(n,color,on){const num=n||"";return `<svg viewBox="0 0 44 44" aria-hidden="true">${on?`<circle cx="22" cy="22" r="20" fill="${color}"/>`:`<circle cx="22" cy="22" r="20" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3"/>`}${on?`<circle cx="22" cy="22" r="10" fill="#fff"/><text x="22" y="26.5" text-anchor="middle" font-family="Calibri, Carlito, Arial, sans-serif" font-weight="700" font-size="13" fill="#111">${num}</text><circle cx="15" cy="13" r="3.5" fill="#fff" opacity=".35"/>`:`<text x="22" y="26.5" text-anchor="middle" font-family="Calibri, Carlito, Arial, sans-serif" font-weight="700" font-size="13" style="fill:var(--muted)">${num}</text>`}</svg>`}
+function ballFor(b,on){const G=GROUPS.find(g=>g[0]===b.g);return b.ball===8?ball(8,"#111",on):ball(G[2],G[3],on)}
+let toastQ=[],toastT=null,newIds=new Set();
+function showToast(html,icon){const t=$("#toast");t.innerHTML=(icon||"")+`<p>${html}</p><button type="button" id="toast-x">Close</button>`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},7000)}
+document.addEventListener("click",e=>{if(e.target.id==="toast-x"){$("#toast").hidden=true;clearTimeout(toastT)}});
+function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
+function renderRewards(){
+  const c=rewardCtx(),pts=points(c),ri=rankOf(pts),R=RANKS[ri],N=RANKS[ri+1];
+  const earned=store.get("ptr-badges",null),first=earned===null,have=earned||{},fresh=[];
+  BADGES.forEach(b=>{const [h,n]=b.f(c);if(!have[b.id]&&h>=n){have[b.id]=dayStr();fresh.push(b)}});
+  const prevRank=+store.get("ptr-rank",-1);
+  try{if(fresh.length||first)localStorage.setItem("ptr-badges",JSON.stringify(have));if(prevRank!==ri)localStorage.setItem("ptr-rank",JSON.stringify(ri))}catch(e){}
+  if(canSave){
+    if(first&&fresh.length)showToast(`<b>Badges are here.</b> Your past work has already earned ${fresh.length} ${fresh.length===1?"badge":"badges"}. See them under My badges.`,ballFor(fresh[0],true));
+    else if(fresh.length===1)showToast(`<b>Badge earned: ${esc(fresh[0].n)}.</b> ${esc(fresh[0].t.replace(/\.$/,""))}. Well done.`,ballFor(fresh[0],true));
+    else if(fresh.length>1)showToast(`<b>${fresh.length} badges earned:</b> ${esc(list(fresh.map(b=>b.n)))}.`,ballFor(fresh[0],true));
+    else if(prevRank>=0&&ri>prevRank)showToast(`<b>New rank: ${esc(R[1])}.</b> Your work is adding up.`,ball(ri+1,"#a5761f",true));
+  }
+  fresh.forEach(b=>newIds.add(b.id));
+  /* rank */
+  const span=N?N[0]-R[0]:1,into=N?pts-R[0]:1,pc=Math.max(2,Math.round(into/span*100));
+  $("#rank").innerHTML=`<div class="rank-top"><span class="eyebrow" style="margin:0">My rank</span><span class="rank-name">${esc(R[1])}</span><span class="muted tab-num">${pts} training points</span></div><div class="bar" aria-hidden="true"><i style="width:${N?pc:100}%"></i></div><p class="muted tab-num" style="font-size:.9rem">${N?`${N[0]-pts} more points to ${esc(N[1])}.`:"The top rank. Keep the routine going."} Points come from drills run, plan days, answers, numbers and logs.</p>`;
+  /* streak and days as stats */
+  const stS=$("#stats");
+  stS.insertAdjacentHTML("afterbegin",stat(c.st.cur+(c.st.cur===1?" week":" weeks"),c.st.thisWeek?"in a row with training. This week counts.":c.st.cur?"in a row. Train this week to keep it going.":"in a row. Train this week to start a streak.",null,"")+stat(c.days,c.days===1?"training day":"training days",null,""));
+  /* shelf */
+  const n=Object.keys(have).filter(k=>BADGES.some(b=>b.id===k)).length;
+  $("#badge-count").textContent=n+" of "+BADGES.length+" badges earned";
+  let best=null,br=-1;BADGES.forEach(b=>{if(have[b.id])return;const [h,nn]=b.f(c);const r=Math.min(h,nn)/nn;if(r>br){br=r;best=[b,h,nn]}});
+  $("#next-up").innerHTML=best?`<b>Closest badge:</b> ${esc(best[0].n)}. ${esc(best[0].t)} You are at ${Math.min(best[1],best[2])} of ${best[2]}.`:"Every badge earned. That is a season of real work.";
+  $("#badge-shelf").innerHTML=GROUPS.map(G=>{const bs=BADGES.filter(b=>b.g===G[0]);const got=bs.filter(b=>have[b.id]).length;
+    return `<div class="bgroup"><p class="kicker">${esc(G[1])} <span class="muted tab-num">${got} of ${bs.length}</span></p><div class="bgrid">${bs.map(b=>{const on=!!have[b.id];const [h,nn]=b.f(c);const p=Math.round(Math.min(h,nn)/nn*100);
+      return `<div class="badge${on?"":" locked"}${newIds.has(b.id)?" new":""}">${ballFor(b,on)}<div><b>${esc(b.n)}</b><span>${on?"Earned "+esc(shortDate(have[b.id])):esc(b.t)}</span>${on||nn<2?"":`<div class="mini" aria-hidden="true"><i style="width:${p}%"></i></div><span class="tab-num">${Math.min(h,nn)} of ${nn}</span>`}</div></div>`}).join("")}</div></div>`}).join("");
 }
 
 /* ---------- BACKUP, RESTORE, CLEAR ---------- */
