@@ -73,6 +73,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .today-item .hand-q{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:1.5rem;line-height:1.15;color:var(--ink)}
 .today-item .btn{justify-self:start}
 .not-sure{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.convert{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.convert-row{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px}
+.convert-row label{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted);flex:1 1 220px}
+.convert-row select{min-height:44px;width:100%}
+#conv-out{margin-top:10px}
+#conv-out:empty{display:none}
+.convert .src{margin-top:10px;font-size:.85rem;color:var(--muted)}
 .linkish{font:inherit;font-weight:700;color:var(--chalk);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
 .rank .share{justify-self:start;margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -436,7 +443,23 @@ footer .grid{gap:10px}
       <button class="level-btn" role="tab" id="tab-400" aria-selected="false" data-level="400"><span class="ball">400</span>Practice with purpose</button>
       <button class="level-btn" role="tab" id="tab-500" aria-selected="false" data-level="500"><span class="ball">500</span>Win under pressure</button>
     </div>
-    <p class="not-sure">Not sure of your Fargo rating? <button class="linkish" type="button" id="start-300">Start at 300</button>. You can move up any time.</p>
+    <p class="not-sure">Not sure of your Fargo rating? Use the level you know below, or <button class="linkish" type="button" id="start-300">start at 300</button>. You can move up any time.</p>
+    <div class="convert" id="convert">
+      <p><b>Know your level in another system?</b></p>
+      <div class="convert-row">
+        <label>Rating system<select id="conv-sys">
+          <option value="">Choose one</option>
+          <option value="apa8">APA 8-ball (2 to 7)</option>
+          <option value="apa9">APA 9-ball (1 to 9)</option>
+          <option value="vnea">VNEA or BCA league 8-ball (2 to 10)</option>
+          <option value="abcd">Letter grade (D, C, B, A)</option>
+          <option value="else">Russia, Eastern Europe, the Arab world or elsewhere</option>
+        </select></label>
+        <label>Your level<select id="conv-val" disabled><option value="">Choose a system first</option></select></label>
+      </div>
+      <div id="conv-out" aria-live="polite"></div>
+      <p class="src">These matches are approximate. Ratings vary a lot between leagues and regions. Source: the <a href="https://drdavepoolinfo.com/faq/rating/fargorate/" target="_blank" rel="noopener">Billiard University rating comparison table</a> by Dr. Dave Alciatore.</p>
+    </div>
     <div id="plan-out" role="tabpanel" aria-live="polite"></div>
     <div class="panel" id="numbers" style="margin-top:16px">
       <p class="eyebrow">Your numbers</p>
@@ -1290,6 +1313,19 @@ function renderToday(){
 $("#today-open").addEventListener("click",()=>{if(todayId)openDrill(todayId)});
 $("#today-answer").addEventListener("click",()=>{pIdx=dayNum()%PR.length;store.set("ptr-prompt",pIdx);showPrompt();$("#yourturn").scrollIntoView();const n=$("#prompt-notes");if(n)n.focus({preventScroll:true})});
 $("#start-300").addEventListener("click",()=>{const b=document.getElementById("tab-300");if(b)b.click();renderToday()});
+const CONV={
+apa8:[["2","under 250",300],["3","200 to 349",300],["4","250 to 449",300],["5","350 to 499",400],["6","450 to 549",500],["7","500 and up",500]],
+apa9:[["1","under 250",300],["2","200 to 299",300],["3","250 to 349",300],["4","300 to 399",300],["5","350 to 449",400],["6","400 to 499",400],["7","450 to 549",500],["8","500 to 599",500],["9","550 and up",500]],
+vnea:[["2","under 200",300],["3","200 to 249",300],["4","200 to 349",300],["5","250 to 399",300],["6","350 to 449",400],["7","400 to 549",500],["8","450 to 649",500],["9","550 to 729",500],["10","650 and up",500]],
+abcd:[["D","under 350",300],["C","350 to 499",400],["B","500 to 649",500],["A","650 and up",500]]};
+function convPlan(lv){const out=$("#conv-out");out.querySelector("[data-useplan]")?.addEventListener("click",()=>{const b=document.getElementById("tab-"+lv);if(b)b.click();renderToday();out.insertAdjacentHTML("beforeend",`<p class="muted" style="margin-top:6px">Done. Your plan is now ${lv}.</p>`)},{once:true})}
+$("#conv-sys").addEventListener("change",e=>{const sys=e.target.value,val=$("#conv-val"),out=$("#conv-out");out.innerHTML="";
+ if(sys==="else"){val.disabled=true;val.innerHTML='<option value="">Not needed</option>';
+  out.innerHTML=`<p>We could not find a published match between other national ratings and Fargo, so we will not guess. FargoRate says it rates players worldwide on the same scale, so you may already have a rating at <a href="https://fargorate.com" target="_blank" rel="noopener">fargorate.com</a>. If not, start at 300 and move up when the drills feel easy.</p><p style="margin-top:8px"><button class="btn small" type="button" data-useplan="1">Use the 300 plan</button></p>`;convPlan(300);return}
+ if(!CONV[sys]){val.disabled=true;val.innerHTML='<option value="">Choose a system first</option>';return}
+ val.disabled=false;val.innerHTML='<option value="">Choose your level</option>'+CONV[sys].map(r=>`<option value="${esc(r[0])}">${esc(r[0])}</option>`).join("")});
+$("#conv-val").addEventListener("change",e=>{const sys=$("#conv-sys").value,r=(CONV[sys]||[]).find(x=>x[0]===e.target.value),out=$("#conv-out");out.innerHTML="";if(!r)return;
+ out.innerHTML=`<p>That is about <b>${esc(r[1])}</b> on Fargo. Your closest plan is <b>${r[2]}</b>.</p><p style="margin-top:8px"><button class="btn small" type="button" data-useplan="1">Use the ${r[2]} plan</button></p>`;convPlan(r[2])});
 document.querySelectorAll(".level-btn").forEach(b=>b.addEventListener("click",()=>setTimeout(renderToday,0)));
 renderToday();
 
