@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://christianlawson.github.io/training-room/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: a practice room on one long page. Felt hero, rail diamond dividers, each section a station at the table. */
@@ -64,6 +64,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .hero h1 span{display:block;color:var(--hero-ink);white-space:nowrap}
 @supports (font-size:1cqi){.hero h1{font-size:min(4.8rem,8cqi)}}
 .hero .lede{font-size:1.05rem;max-width:58ch;color:var(--hero-muted)}
+.hero .feel{font-size:clamp(1.2rem,4.4vw,1.5rem);font-weight:700;color:var(--hero-ink)}
+.hero .hand{justify-self:start;font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:clamp(1.5rem,5.6vw,1.9rem);line-height:1.15;color:#1b2a24;background:var(--ivory);padding:10px 18px 12px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:22ch}
+.sec-head .story{font-style:italic;color:var(--ink);font-size:1.05rem;max-width:58ch;border-left:3px solid var(--diamond);padding-left:12px}
+.today{border-left:4px solid var(--chalk)}
+.today-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px}
+.today-item{background:var(--surface-2);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.today-item .hand-q{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:1.5rem;line-height:1.15;color:var(--ink)}
+.today-item .btn{justify-self:start}
+.not-sure{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.linkish{font:inherit;font-weight:700;color:var(--chalk);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.rank .share{justify-self:start;margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;padding:10px 16px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;background:var(--chalk);color:#fff}
 .btn.ghost{background:transparent;border-color:var(--hero-muted);color:var(--hero-ink)}
@@ -326,7 +337,9 @@ footer .grid{gap:10px}
     <div class="hero-main">
     <p class="hero-kicker">The Mental Game Training Room</p>
     <h1><span>Just you and the table.</span>Nothing else matters.</h1>
-    <p class="lede">Start where you are. Pick your level, do one session at a time, and treat every miss as information, not a verdict. Daily and weekly drills for 300, 400 and 500 Fargo players, and the mental routines from the book, for players on their own and on a team, plus a four week program for self-doubt.</p>
+    <p class="feel">Ever miss the easy ball when it counts?</p>
+    <p class="hand">What does your doubt say before you break?</p>
+    <p class="lede">Drills and mental routines for every level, with badges for the work you put in. Your progress stays on your phone.</p>
     <div class="cta">
       <a class="btn big" href="#plans">Find your plan</a>
     </div>
@@ -351,7 +364,16 @@ footer .grid{gap:10px}
 <!-- MY PROGRESS -->
 <section id="progress" style="padding-top:40px">
   <div class="wrap">
-    <div class="panel progress-panel">
+    <div class="panel today" id="today">
+      <p class="eyebrow">Today</p>
+      <h3 style="margin-top:4px">One drill and one question</h3>
+      <div class="today-grid">
+        <div class="today-item"><p class="kicker">Today's drill</p><p><b id="today-drill"></b></p><p class="muted" id="today-why"></p><button class="btn small" type="button" id="today-open">Open the drill</button></div>
+        <div class="today-item"><p class="kicker">Today's question</p><p class="hand-q" id="today-q"></p><button class="btn line small" type="button" id="today-answer">Write my answer</button></div>
+      </div>
+      <p class="muted" style="font-size:.9rem;margin-top:10px">A new drill and question come up each day.</p>
+    </div>
+    <div class="panel progress-panel" style="margin-top:16px">
       <p class="eyebrow">My progress</p>
       <p class="welcome" id="welcome"></p>
       <div class="start-here">
@@ -404,7 +426,7 @@ footer .grid{gap:10px}
 <section id="plans">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station one</p>
+      <p class="story">You practice for an hour and leave not sure what got better. A plan fixes that: one level, one session, one tick a day.</p>
       <h2>Your training plan by Fargo rating</h2>
       <p>Start where you are, not where you think you should be. Pick the level closest to your rating, do the daily session, and tick off each day. Tap any drill name to open it.</p>
     </div>
@@ -414,6 +436,7 @@ footer .grid{gap:10px}
       <button class="level-btn" role="tab" id="tab-400" aria-selected="false" data-level="400"><span class="ball">400</span>Practice with purpose</button>
       <button class="level-btn" role="tab" id="tab-500" aria-selected="false" data-level="500"><span class="ball">500</span>Win under pressure</button>
     </div>
+    <p class="not-sure">Not sure of your Fargo rating? <button class="linkish" type="button" id="start-300">Start at 300</button>. You can move up any time.</p>
     <div id="plan-out" role="tabpanel" aria-live="polite"></div>
     <div class="panel" id="numbers" style="margin-top:16px">
       <p class="eyebrow">Your numbers</p>
@@ -488,7 +511,7 @@ footer .grid{gap:10px}
 <section id="doubt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The self-doubt program</p>
+      <p class="story">You stand over a shot you have made a hundred times, and a quiet voice says you will miss it.</p>
       <h2>Prove it to yourself</h2>
       <p>Every player has self-doubt. Doubt is a feeling, and a record is a fact. For four weeks you film your practice, log what you see, and answer each doubt with something you can point to. By the end, your own evidence does the talking.</p>
     </div>
@@ -543,7 +566,7 @@ footer .grid{gap:10px}
       <div id="dl-trend" aria-live="polite"></div>
       <div id="dl-list"></div>
     </div>
-    <p class="credit" style="margin-top:14px">If doubt follows you away from the table and into the rest of your life, talking to someone you trust, or to a professional, is a strong move. The book says the same about sports psychologists: seeing one is a professional choice, not a sign that something is wrong with you.</p>
+    <p class="credit" style="margin-top:14px">If doubt follows you away from the table and into the rest of your life, talking to someone you trust, or to a professional, is a strong move. The same goes for sports psychologists: seeing one is a professional choice, not a sign that something is wrong with you.</p>
     <div class="mynotes-slot" data-notes="doubt" data-label="My notes on self-doubt"></div>
     <div class="diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
@@ -557,7 +580,7 @@ footer .grid{gap:10px}
 <section id="drills">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station two</p>
+      <p class="story">The shot that drops every time in practice falls apart on match night. Drills are how you close that gap.</p>
       <h2>The drill library</h2>
       <p>Every drill here comes from the book, credited the way the book credits it. You do not need all of them. Pick one, tap the card, and run it. When you have run it, tick it off and jot down how it went.</p>
     </div>
@@ -580,7 +603,7 @@ footer .grid{gap:10px}
 <section id="quiz">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station three</p>
+      <p class="story">Two players miss the same easy shot. One freezes over the next ball, the other blasts it. Knowing which one you are changes what you practice.</p>
       <h2>Which pool personality are you?</h2>
       <p>The Mind Game Diagnostic from the book. Five questions. Choose what you actually do at the table, not what you think you should do.</p>
     </div>
@@ -601,7 +624,7 @@ footer .grid{gap:10px}
 <section id="solo">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station four</p>
+      <p class="story">You are up four racks to one, and suddenly nothing drops. Your arm did not change. Your head did.</p>
       <h2>Mental technique for the single player</h2>
       <p>The routine, the reset, the breath, and what to do when the match starts slipping. Build every one of these in practice, so it is there when nothing else is.</p>
     </div>
@@ -726,7 +749,7 @@ footer .grid{gap:10px}
 <section id="team">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station five</p>
+      <p class="story">Your teammate plays a safety you would never play, and you lose the rack. You realize you have no idea how they decide.</p>
       <h2>Mental technique for the team player</h2>
       <p>Most league players spend more hours with teammates than with some friends and know almost nothing about how they decide. These exercises make decisions visible, so a team starts playing the same pool.</p>
     </div>
@@ -788,7 +811,7 @@ footer .grid{gap:10px}
 <section id="pressure">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station six</p>
+      <p class="story">Practice feels easy. On match night your hands shake. The gap closes one step at a time.</p>
       <h2>The pressure dosing ladder</h2>
       <p>You are not training yourself to feel no nerves. You are training yourself to run your routine while the nerves are present. Add pressure like weight on a lift: in steps, then recover, then a little more.</p>
     </div>
@@ -834,7 +857,7 @@ footer .grid{gap:10px}
 <section id="slump">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station seven</p>
+      <p class="story">Three bad weeks, and you start to think this is just who you are. It is not.</p>
       <h2>Slump check</h2>
       <p>A slump is not who you are. Players misdiagnose themselves in predictable ways, so pick what you are telling yourself and see what a coach would check first. These lists are built by the book from each instructor's ideas, not quoted from them.</p>
     </div>
@@ -854,7 +877,7 @@ footer .grid{gap:10px}
 <section id="yourturn">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Station eight</p>
+      <p class="story">The questions nobody at the pool hall asks you.</p>
       <h2>Your Turn</h2>
       <p>The reflection pages from the book, one at a time. Be honest here. Nobody else reads it.</p>
     </div>
@@ -1092,7 +1115,7 @@ const PLANS={
  daily:[["5 minutes",L("five-minute")],["1 minute",L("written-purpose")],["15 minutes",L("the-ladder")+" on the shot from your "+L("autopsy")+"."],["10 minutes",L("compass")+" or "+L("speed-lock")+"."],["10 minutes",L("standing-decision")+", one rack of six balls, every decision said out loud."]],
  week:[["Mon","Daily session, then "+L("fifty-watch")+"."],["Tue","Daily session, then "+L("safety-drill")+", ten racks."],["Wed",L("break-drill")+", twenty tracked breaks, then "+L("progressive")+"."],["Thu","Daily session, then "+L("ladder-flow")+" or "+L("target-zones")+"."],["Fri","Daily session, then "+L("eighty")+". Add "+L("no-chalk")+" racks, in practice only."],["Sat","League or a match. Play "+L("chair")+". Add to your "+L("autopsy")+" notes after."],["Sun","Rest or play for fun. "+L("tape-line")+" if you miss the table."]],
  up:"Move up one rung on "+L("the-ladder")+" when you make fourteen or more in twenty on two separate days. Graduate the shot to "+L("mixed-set")+" once it lands. "+L("speed-lock")+" passes at four of four, twice in a row."},
-"500":{focus:"Pressure, decisions and recovery. Your routine has to survive the hill.",why:"The book says that by around 500 Fargo the object ball is no longer the problem. What decides the match is who stays present, who recovers from a bad rack, and who holds their nerve at the hill.",
+"500":{focus:"Pressure, decisions and recovery. Your routine has to survive the hill.",why:"By around 500 Fargo, the object ball is no longer the problem. What decides the match is who stays present, who recovers from a bad rack, and who holds their nerve at the hill.",
  daily:[["5 minutes",L("five-minute")],["15 minutes",L("mixed-set")+", twenty-one shots."],["10 minutes","Two racks with the Three Ball Rule on every shot: if you cannot predict the cue ball for the next three balls, consider the safety."],["15 to 20 minutes","One pressure finisher from the weekly plan. The book suggests ending a normal session with fifteen or twenty minutes of pressure work."],["1 minute","One line in your "+L("error-log")+"."]],
  week:[["Mon",L("one-ball-final")+": twenty neutral, twenty framed as the final. Record the gap."],["Tue",L("sitting-lead")+", then "+L("boring-ladder")+"."],["Wed",L("filmed-money")+", then "+L("three-rail")+"."],["Thu",L("consequence-ghost")+" with a real forfeit."],["Fri",L("gauntlet")+", then "+L("last-ball")+"."],["Sat","Match or tournament. Play "+L("chair")+". After a loss, the three line autopsy: one technical, one strategic, one psychological."],["Sun",L("quiet-room")+", ten minutes, and "+L("visualization")+". Recovery is where the adaptation takes hold."]],
  up:"Track your "+L("one-ball-final")+" gap. When a stake stops producing any nerves, raise it a rung on the pressure ladder. For a season, plan backward from one event you care about, and treat smaller events as tests, not the exam."}
@@ -1150,7 +1173,7 @@ function showQuizResult(scroll){
   const a=store.get("ptr-quiz",{}); const n=Object.keys(a).length;
   if(n<5){$("#quiz-result").innerHTML=`<p class="note">Answer all five questions first. You have answered ${n}.</p>`;return}
   const top=quizTypes();
-  $("#quiz-result").innerHTML=(top.length>1?`<p class="note"><b>A hybrid style.</b> You tied between the ${top.join(" and the ")}. The book says to read both profiles to see how they interact under pressure.</p>`:"")+top.map(profHTML).join("")+`<p class="credit"><b>These are performance types, not personality types.</b> They describe how a player cracks and recovers at the table, not who you are away from it.</p>`;
+  $("#quiz-result").innerHTML=(top.length>1?`<p class="note"><b>A hybrid style.</b> You tied between the ${top.join(" and the ")}. Read both profiles to see how they play off each other under pressure.</p>`:"")+top.map(profHTML).join("")+`<p class="credit"><b>These are performance types, not personality types.</b> They describe how a player cracks and recovers at the table, not who you are away from it.</p>`;
   if(scroll)$("#quiz-result").scrollIntoView({block:"start"});
 }
 $("#quiz-go").addEventListener("click",()=>{showQuizResult(true);if(quizTypes().length)store.set("ptr-quiz-shown",true)});
@@ -1253,6 +1276,22 @@ $("#prompt-notes").addEventListener("input",e=>{notes[pIdx]=e.target.value;store
 $("#prompt-next").addEventListener("click",()=>{pIdx=(pIdx+1)%PR.length;store.set("ptr-prompt",pIdx);showPrompt()});
 $("#prompt-prev").addEventListener("click",()=>{pIdx=(pIdx-1+PR.length)%PR.length;store.set("ptr-prompt",pIdx);showPrompt()});
 showPrompt();
+
+/* ---------- TODAY ---------- */
+function dayNum(){const t=new Date();return Math.floor(new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()/864e5)}
+let todayId=null;
+function renderToday(){
+  const dn=dayNum(),dm=store.get("ptr-done",{}),lv=+level||300;
+  let pool=D.filter(d=>d.l.includes(lv)&&!dm[d.id]);if(!pool.length)pool=D.filter(d=>d.l.includes(lv));if(!pool.length)pool=D;
+  const d=pool[dn%pool.length];todayId=d.id;
+  $("#today-drill").textContent=d.n;$("#today-why").textContent=d.p+(dm[d.id]?" You have run this one. Run it again.":"");
+  $("#today-q").textContent=PR[dn%PR.length][1];
+}
+$("#today-open").addEventListener("click",()=>{if(todayId)openDrill(todayId)});
+$("#today-answer").addEventListener("click",()=>{pIdx=dayNum()%PR.length;store.set("ptr-prompt",pIdx);showPrompt();$("#yourturn").scrollIntoView();const n=$("#prompt-notes");if(n)n.focus({preventScroll:true})});
+$("#start-300").addEventListener("click",()=>{const b=document.getElementById("tab-300");if(b)b.click();renderToday()});
+document.querySelectorAll(".level-btn").forEach(b=>b.addEventListener("click",()=>setTimeout(renderToday,0)));
+renderToday();
 
 /* ---------- MINDSET ---------- */
 const nm=$("#my-name"),nl=$("#name-line");
@@ -1537,6 +1576,33 @@ function points(c){return c.drills*10+c.team*10+(c.planDays+c.fullWeeks*7)*3+c.a
 function rankOf(p){let i=0;RANKS.forEach((r,j)=>{if(p>=r[0])i=j});return i}
 function ball(n,color,on){const num=n||"";return `<svg viewBox="0 0 44 44" aria-hidden="true">${on?`<circle cx="22" cy="22" r="20" fill="${color}"/>`:`<circle cx="22" cy="22" r="20" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3"/>`}${on?`<circle cx="22" cy="22" r="10" fill="#fff"/><text x="22" y="26.5" text-anchor="middle" font-family="Calibri, Carlito, Arial, sans-serif" font-weight="700" font-size="13" fill="#111">${num}</text><circle cx="15" cy="13" r="3.5" fill="#fff" opacity=".35"/>`:`<text x="22" y="26.5" text-anchor="middle" font-family="Calibri, Carlito, Arial, sans-serif" font-weight="700" font-size="13" style="fill:var(--muted)">${num}</text>`}</svg>`}
 function ballFor(b,on){const G=GROUPS.find(g=>g[0]===b.g);return b.ball===8?ball(8,"#111",on):ball(G[2],G[3],on)}
+/* ---------- SHARE MY RANK (a picture only, nothing private) ---------- */
+async function shareRank(){
+  const c=rewardCtx(),pts=points(c),R=RANKS[rankOf(pts)],have=store.get("ptr-badges",{})||{};
+  const ids=Object.keys(have).filter(k=>BADGES.some(b=>b.id===k));
+  let nb=null;ids.forEach(k=>{if(!nb||String(have[k])>=String(have[nb]))nb=k});const B=nb?BADGES.find(b=>b.id===nb):null;
+  try{await document.fonts.load('700 80px Carlito');}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  const F=(w,px)=>w+" "+px+'px Calibri, Carlito, Arial, sans-serif';
+  g.fillStyle="#0b4a38";g.fillRect(0,0,W,H);
+  g.fillStyle="#3b2a17";g.fillRect(0,H-60,W,60);g.fillStyle="#e9dcae";for(let i=0;i<8;i++){g.beginPath();g.arc(W/16+i*W/8,H-30,8,0,7);g.fill()}
+  g.textAlign="center";g.fillStyle="#c9d9cf";g.font=F(700,34);g.fillText("THE MENTAL GAME TRAINING ROOM",W/2,150);
+  g.fillStyle="#f6f3e8";g.font=F(700,52);g.fillText("My rank",W/2,300);
+  g.fillStyle="#e9dcae";g.font=F(700,R[1].length>14?104:132);g.fillText(R[1],W/2,450);
+  g.fillStyle="#f6f3e8";g.font=F(400,48);g.fillText(pts+" training points",W/2,560);g.fillText(ids.length+" of "+BADGES.length+" badges earned",W/2,630);
+  if(B){const G=GROUPS.find(x=>x[0]===B.g),col=B.ball===8?"#111":G[3],num=B.ball===8?8:G[2];
+    g.fillStyle=col;g.beginPath();g.arc(W/2,820,110,0,7);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(W/2,820,50,0,7);g.fill();
+    g.fillStyle="#13211c";g.font=F(700,56);g.fillText(String(num),W/2,840);
+    g.fillStyle="#c9d9cf";g.font=F(700,34);g.fillText("NEWEST BADGE",W/2,1000);g.fillStyle="#f6f3e8";g.font=F(700,60);g.fillText(B.n,W/2,1075)}
+  g.fillStyle="#f6f3e8";g.font=F(700,44);g.fillText("Just you and the table.",W/2,1190);
+  const url=location.origin+location.pathname;
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){msg("This browser could not make the picture.",true);return}
+  const file=new File([blob],"my-rank.png",{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"My rank",text:"I am "+R[1]+" in The Mental Game Training Room. "+url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-rank.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  msg("Your rank picture is saved. Post it anywhere you like.");
+}
+document.addEventListener("click",e=>{if(e.target.closest("#share-rank"))shareRank()});
 let toastQ=[],toastT=null,newIds=new Set();
 function showToast(html,icon){const t=$("#toast");t.innerHTML=(icon||"")+`<p>${html}</p><button type="button" id="toast-x">Close</button>`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},7000)}
 document.addEventListener("click",e=>{if(e.target.id==="toast-x"){$("#toast").hidden=true;clearTimeout(toastT)}});
@@ -1556,7 +1622,7 @@ function renderRewards(){
   fresh.forEach(b=>newIds.add(b.id));
   /* rank */
   const span=N?N[0]-R[0]:1,into=N?pts-R[0]:1,pc=Math.max(2,Math.round(into/span*100));
-  $("#rank").innerHTML=`<div class="rank-top"><span class="eyebrow" style="margin:0">My rank</span><span class="rank-name">${esc(R[1])}</span><span class="muted tab-num">${pts} training points</span></div><div class="bar" aria-hidden="true"><i style="width:${N?pc:100}%"></i></div><p class="muted tab-num" style="font-size:.9rem">${N?`${N[0]-pts} more points to ${esc(N[1])}.`:"The top rank. Keep the routine going."} Points come from drills run, plan days, answers, numbers and logs.</p>`;
+  $("#rank").innerHTML=`<div class="rank-top"><span class="eyebrow" style="margin:0">My rank</span><span class="rank-name">${esc(R[1])}</span><span class="muted tab-num">${pts} training points</span></div><div class="bar" aria-hidden="true"><i style="width:${N?pc:100}%"></i></div><p class="muted tab-num" style="font-size:.9rem">${N?`${N[0]-pts} more points to ${esc(N[1])}.`:"The top rank. Keep the routine going."} Points come from drills run, plan days, answers, numbers and logs.</p><button class="btn line small share" type="button" id="share-rank">Share my rank</button>`;
   /* streak and days as stats */
   const stS=$("#stats");
   stS.insertAdjacentHTML("afterbegin",stat(c.st.cur+(c.st.cur===1?" week":" weeks"),c.st.thisWeek?"in a row with training. This week counts.":c.st.cur?"in a row. Train this week to keep it going.":"in a row. Train this week to start a streak.",null,"")+stat(c.days,c.days===1?"training day":"training days",null,""));
