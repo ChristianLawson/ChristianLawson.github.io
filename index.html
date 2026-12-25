@@ -89,6 +89,26 @@ p{margin:0;color:var(--muted);font-size:.95rem}
 footer{color:var(--muted);font-size:.85rem;text-align:center}
 @media (min-width:560px){.book{grid-template-columns:120px minmax(0,1fr);gap:20px}.book img{width:120px}h2{font-size:1.7rem}}
 </style>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '878184798685381');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {
+  content_name: 'Pool: The Mental Game Is 80%',
+  content_category: 'Book',
+  content_type: 'product'
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=878184798685381&ev=PageView&noscript=1"
+/></noscript>
 </head>
 <body>
 
@@ -164,5 +184,46 @@ footer{color:var(--muted);font-size:.85rem;text-align:center}
 
   <footer>ChristianLawsonBooks.com</footer>
 </main>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href]');
+  if (!link || !window.fbq) return;
+  var href = link.href || '';
+  var host = '';
+  try { host = new URL(href).hostname; } catch (err) { return; }
+
+  var stores = {
+    'open.spotify.com': 'Spotify',
+    'www.amazon.com': 'Amazon',
+    'amazon.com': 'Amazon',
+    'a.co': 'Amazon',
+    'books.apple.com': 'Apple Books',
+    'play.google.com': 'Google Play',
+    'www.kobo.com': 'Kobo',
+    'libro.fm': 'Libro.fm',
+    'www.everand.com': 'Everand',
+    'buy.stripe.com': 'Stripe Buy Direct',
+    'stopaihacking.com': 'StopAIHacking'
+  };
+
+  var store = stores[host];
+  if (!store) return;
+
+  var label = (link.textContent || '').trim().replace(/\s+/g, ' ');
+
+  fbq('trackCustom', 'StoreClick', {
+    store: store,
+    link_text: label,
+    destination_url: href
+  });
+
+  if (host === 'buy.stripe.com') {
+    fbq('track', 'InitiateCheckout', {
+      content_name: label || 'Buy direct',
+      content_category: 'Book'
+    });
+  }
+});
+</script>
 </body>
 </html>
