@@ -25,11 +25,11 @@ label{font-size:14px;color:var(--mute)}
 <p id="msg" role="status"></p>
 <style>#balls{grid-template-columns:repeat(5,1fr)}#balls button{border-radius:50%;aspect-ratio:1;padding:0;font-size:20px}</style>
 <div class="row" id="balls"></div>
-<style>#racks,#fix{grid-template-columns:1fr 1fr}#racks button{padding:20px 6px;font-size:19px}#fix button{padding:8px 4px;font-size:14px;font-weight:400}.pl.won{border-color:var(--felt);background:var(--felt);color:var(--on)}.pl.won .sm{color:var(--on)}</style>
+<style>#racks,#fix{grid-template-columns:1fr 1fr}#racks button{padding:20px 6px;font-size:19px}#fix button{padding:6px 4px;font-size:13px;font-weight:400;color:var(--mute);background:transparent;border-color:var(--line)}#reset{color:var(--bad);border-color:var(--bad)}.pl.won{border-color:var(--felt);background:var(--felt);color:var(--on)}.pl.won .sm{color:var(--on)}</style>
 <div class="row" id="racks"></div>
 <div class="row" id="fix"></div>
 <div class="row" id="acts"></div>
-<div class="row"><button id="undo">Undo</button><button id="reset">New match</button></div>
+<div class="row"><button id="undo">Undo</button><button id="reset">New game</button></div>
 <style>#set{margin-top:18px;grid-template-columns:1fr 1fr}#note{color:var(--mute);font-size:14px}</style>
 <div class="row" id="set"></div>
 <p id="note"></p>
@@ -61,21 +61,21 @@ if(c=="game"&&Object.hasOwn(G,v)){S.game=v;say="";H=[]}
 else if(c=="turn"&&(v===0||v===1)&&m.turn!=v)pass(m);
 else if(c=="act"&&/^(miss|foul|rack|ball|[wd][01]|n([1-9]|1[0-5]))$/.test(v))act(v);
 else if(c=="undo"&&H.length){S=JSON.parse(H.pop());say=""}
-else if(c=="reset"){S.d[S.game]=fresh(S.game);H=[];say=""}
+else if(c=="reset"){H.push(JSON.stringify(S));if(H.length>200)H.shift();S.d[S.game]=fresh(S.game);say="New game started. Undo brings the old score back."}
 else if(c=="set"&&Array.isArray(v)){const k=String(v[0]),x=String(v[1]).slice(0,30);
  if(k=="name0"||k=="name1"){const i=+k[4];S.names[i]=x||"Player "+(i+1)}
- else if(k=="r1"||k=="r2"){m.c[k]=+x||200;if(m.high.every(h=>!h)&&!H.length)spot(m);else say="New rating applies at New match"}
+ else if(k=="r1"||k=="r2"){m.c[k]=+x||200;if(m.high.every(h=>!h)&&!H.length)spot(m);else say="New rating applies at New game"}
  else if(k=="t1"||k=="t2"||k=="m")m.c[k]=Math.max(1,+x||1)}}
 const P=typeof location!="undefined"?new URLSearchParams(location.search):new URLSearchParams(),Q=P.get("m")||P.get("join");
-let room=null,V=0,B="",me=Math.random().toString(36).slice(2,10),links=[];
+let room=null,V=0,B="",U=0,me=Math.random().toString(36).slice(2,10),links=[];
 const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
 const topic=()=>"christianlawson/poolscorer/v2/"+room;
-function send(c,v){const before=JSON.stringify(S);run(c,v);if(JSON.stringify(S)!=before){V++;B=me;pub()}save();draw()}
-function pub(){if(!room)return;const msg=JSON.stringify({v:V,by:B,S,say});links.forEach(k=>{if(k.connected)k.publish(topic(),msg,{retain:true,qos:1})})}
+function send(c,v){const before=JSON.stringify(S);run(c,v);if(JSON.stringify(S)!=before){V++;B=me;U=c=="undo"?1:0;pub()}save();draw()}
+function pub(){if(!room)return;const msg=JSON.stringify({v:V,by:B,S,say,u:U});links.forEach(k=>{if(k.connected)k.publish(topic(),msg,{retain:true,qos:1})})}
 function got(txt){let d;try{d=JSON.parse(txt)}catch(e){return}
 if(!d||!d.S||!d.S.d||!Array.isArray(d.S.names)||!Object.hasOwn(G,d.S.game)||typeof d.v!="number")return;
 const by=String(d.by||"");
-if(d.v>V||(d.v==V&&by>B)){const j=JSON.stringify(d.S);if(H.length&&H[H.length-1]==j)H.pop();else if(V>0){H.push(JSON.stringify(S));if(H.length>200)H.shift()}S=d.S;V=d.v;B=by;say=String(d.say||"");save();draw()}
+if(d.v>V||(d.v==V&&by>B)){const j=JSON.stringify(d.S);if(d.u&&H.length&&H[H.length-1]==j)H.pop();else if(V>0){H.push(JSON.stringify(S));if(H.length>200)H.shift()}S=d.S;V=d.v;B=by;U=d.u?1:0;say=String(d.say||"");save();draw()}
 else if(d.v<V||by<B)pub()}
 const status=t=>$("link").textContent=t;
 function showLink(){const u=location.origin+location.pathname+"?m="+room,on=links.some(k=>k.connected);
@@ -129,9 +129,9 @@ if(g=="straight")[1,2].forEach(n=>field("Player "+n+" rating",m.c["r"+n],"r"+n))
 [1,2].forEach(n=>field(g=="straight"?"Player "+n+" race to":g=="one"?"Player "+n+" balls needed":"Player "+n+" racks to win",m.c["t"+n],"t"+n));
 if(g=="one")field("Games to win",m.c.m,"m");
 $("rl").textContent="";RULES[g].forEach(t=>{const l=document.createElement("li");l.textContent=t;$("rl").append(l)});
-$("note").textContent=NOTE[g]+" Tap a player card to change who is shooting.";}
+$("note").textContent=NOTE[g]+" Tap a player card to change who is shooting.";if(!armed)$("reset").textContent=g=="one"?"New match":"New game"}
 $("undo").onclick=()=>send("undo");
-let armed=0;$("reset").onclick=e=>{if(!armed){armed=1;e.target.textContent="Tap again to clear";setTimeout(()=>{armed=0;e.target.textContent="New match"},2500);return}armed=0;e.target.textContent="New match";send("reset")};
+let armed=0;const nl=()=>S.game=="one"?"New match":"New game";$("reset").onclick=e=>{if(!armed){armed=1;e.target.textContent="Tap again to clear scores";setTimeout(()=>{armed=0;e.target.textContent=nl()},3000);return}armed=0;e.target.textContent=nl();send("reset")};
 try{const v=JSON.parse(localStorage.getItem("poolscorer1")),w=JSON.parse(localStorage.getItem("poolscorer1sync")||"{}");if(!Q&&v&&v.d)S=v;if(Q&&w.room==Q&&v&&v.d){S=v;V=+w.V||0;B=String(w.B||"")}}catch(e){}
 draw();
 $("share").onclick=host;if(Q){room=Q;connect()}
