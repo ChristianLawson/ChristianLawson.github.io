@@ -36,7 +36,6 @@ label{font-size:14px;color:var(--mute)}
 <style>#rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}#rules summary{font-weight:700;cursor:pointer}</style>
 <details id="rules"><summary>Rules</summary><ul id="rl"></ul></details>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 const G={straight:"Straight Pool",nine:"9-Ball",ten:"10-Ball",rot:"15-Ball Rotation",one:"One Pocket"};
 const CH=["0,10,20,25,30,35,40,45,45,50,55,55,55,60","10,0,10,15,25,30,35,40,40,45,45,50,50,55","20,10,0,10,15,20,25,30,35,40,40,45,50,50","25,15,10,0,10,15,20,25,30,35,35,40,45,45","30,25,15,10,0,5,15,20,25,30,30,35,40,40","35,30,20,15,5,0,5,15,20,20,25,30,35,35","40,35,25,20,15,5,0,5,10,15,20,25,30,30","45,40,30,25,20,15,5,0,5,10,15,20,25,25","45,40,35,30,25,20,10,5,0,5,10,15,20,25","50,45,40,35,30,20,15,10,5,0,5,10,15,20","55,45,40,35,30,25,20,15,10,5,0,5,10,15","55,50,45,40,35,30,25,20,15,10,5,0,5,10","55,50,50,45,40,35,30,25,20,15,10,5,0,5","60,55,50,45,40,35,30,25,25,20,15,10,5,0"].map(r=>r.split(",").map(Number));
@@ -52,13 +51,11 @@ let S={game:"straight",names:["Player 1","Player 2"],d:{}},H=[];
 const fresh=g=>{const c=Object.assign({},DEF[g],S.d[g]?.c);const m={c,turn:0,sc:[0,0],wins:[0,0],fouls:[0,0],run:0,high:[0,0],used:[],over:""};if(g=="straight")spot(m);return m};
 function spot(m){const i=x=>Math.round((Math.min(220,Math.max(90,+x||200))-90)/10),a=i(m.c.r1),b=i(m.c.r2),s=CH[a][b];m.sc=[a<b?s:0,b<a?s:0]}
 const M=()=>S.d[S.game]||(S.d[S.game]=fresh(S.game));
-const save=()=>{if(guest)return;try{localStorage.setItem("poolscorer1",JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem("poolscorer1",JSON.stringify(S));localStorage.setItem("poolscorer1sync",JSON.stringify({room,V,B}))}catch(e){}};
 const name=i=>S.names[i];
 function pass(m){m.turn=1-m.turn;m.run=0}
 function rack(m,w,why){m.wins[w]++;m.sc=[0,0];m.fouls=[0,0];m.used=[];m.run=0;m.turn=w;const n=+m.c[w?"t2":"t1"];m.over=m.wins[w]>=n?name(w)+" wins the match":"";say=why||name(w)+" wins the rack"}
 let say="";
-const Q=typeof location!="undefined"?new URLSearchParams(location.search).get("join"):null;
-let guest=!!Q,peer=null,conn=null,conns=[];
 function run(c,v){const m=M();
 if(c=="game"&&Object.hasOwn(G,v)){S.game=v;say="";H=[]}
 else if(c=="turn"&&(v===0||v===1)&&m.turn!=v)pass(m);
@@ -69,27 +66,32 @@ else if(c=="set"&&Array.isArray(v)){const k=String(v[0]),x=String(v[1]).slice(0,
  if(k=="name0"||k=="name1"){const i=+k[4];S.names[i]=x||"Player "+(i+1)}
  else if(k=="r1"||k=="r2"){m.c[k]=+x||200;if(m.high.every(h=>!h)&&!H.length)spot(m);else say="New rating applies at New match"}
  else if(k=="t1"||k=="t2"||k=="m")m.c[k]=Math.max(1,+x||1)}}
-function send(c,v){if(guest){if(conn&&conn.open)conn.send([c,v]);return}run(c,v);save();draw()}
-function tell(){if(!guest)conns.forEach(k=>k.open&&k.send({S,say}))}
+const P=typeof location!="undefined"?new URLSearchParams(location.search):new URLSearchParams(),Q=P.get("m")||P.get("join");
+let room=null,V=0,B="",me=Math.random().toString(36).slice(2,10),links=[];
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+const topic=()=>"christianlawson/poolscorer/v2/"+room;
+function send(c,v){const before=JSON.stringify(S);run(c,v);if(JSON.stringify(S)!=before){V++;B=me;pub()}save();draw()}
+function pub(){if(!room)return;const msg=JSON.stringify({v:V,by:B,S,say});links.forEach(k=>{if(k.connected)k.publish(topic(),msg,{retain:true,qos:1})})}
+function got(txt){let d;try{d=JSON.parse(txt)}catch(e){return}
+if(!d||!d.S||!d.S.d||!Array.isArray(d.S.names)||!Object.hasOwn(G,d.S.game)||typeof d.v!="number")return;
+const by=String(d.by||"");
+if(d.v>V||(d.v==V&&by>B)){const j=JSON.stringify(d.S);if(H.length&&H[H.length-1]==j)H.pop();else if(V>0){H.push(JSON.stringify(S));if(H.length>200)H.shift()}S=d.S;V=d.v;B=by;say=String(d.say||"");save();draw()}
+else if(d.v<V||by<B)pub()}
 const status=t=>$("link").textContent=t;
-function host(){if(peer)return;if(typeof Peer=="undefined")return status("Sharing did not load. Refresh the page.");
-let id;try{id=sessionStorage.getItem("poolid")}catch(e){}
-if(!id){id="clpool-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join("");try{sessionStorage.setItem("poolid",id)}catch(e){}}
-status("Connecting...");peer=new Peer(id);
-peer.on("open",()=>{const u=location.origin+location.pathname+"?join="+id;status("Send this link to the second phone and keep this page open: "+u);
- $("share").textContent="Copy link";$("share").onclick=()=>navigator.clipboard.writeText(u).then(()=>$("share").textContent="Copied")});
-peer.on("connection",k=>{conns.push(k);k.on("open",()=>k.send({S,say}));k.on("data",d=>{if(Array.isArray(d))send(d[0],d[1])});k.on("close",()=>conns=conns.filter(x=>x!=k))});
-peer.on("disconnected",()=>peer.reconnect());
-peer.on("error",()=>status("Sharing problem. Check the internet and refresh."))}
-function join(){$("share").hidden=true;status("Connecting to the first phone...");
-if(typeof Peer=="undefined")return status("Sharing did not load. Refresh the page.");
-peer=new Peer();let wait;
-const again=()=>{status("Lost the first phone. Trying again...");clearTimeout(wait);wait=setTimeout(go,3000)};
-const go=()=>{if(peer.disconnected)peer.reconnect();if(conn)conn.close();const k=conn=peer.connect(Q,{reliable:true});
- k.on("open",()=>status("Connected. Both phones can score."));
- k.on("data",d=>{if(d&&d.S){S=d.S;say=d.say||"";draw()}});
- k.on("close",()=>{if(k===conn)again()})};
-peer.on("open",go);peer.on("error",again)}
+function showLink(){const u=location.origin+location.pathname+"?m="+room,on=links.some(k=>k.connected);
+status((on?"Live. Both phones can score. ":"Connecting... ")+"Second phone link: "+u);
+$("share").textContent=navigator.share?"Send link to second phone":"Copy link for second phone";
+$("share").onclick=()=>{if(navigator.share)navigator.share({title:"Pool Scorer",url:u}).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>$("share").textContent="Copied")}}
+function connect(){if(links.length)return;
+if(typeof mqtt=="undefined"){const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js";s.onload=connect;s.onerror=()=>status("Sharing did not load. Check the internet and reload the page.");document.head.append(s);status("Connecting...");return}
+try{history.replaceState(null,"","?m="+room)}catch(e){}
+links=BROKERS.map((u,i)=>{const k=mqtt.connect(u,{clientId:"clp_"+me+i,clean:true,keepalive:30,reconnectPeriod:2000,connectTimeout:8000});
+ k.on("connect",()=>{k.subscribe(topic(),{qos:1},()=>{if(V>0)pub()});showLink()});
+ k.on("close",showLink);k.on("offline",showLink);k.on("error",()=>{});
+ k.on("message",(t,p)=>{if(t==topic())got(new TextDecoder().decode(p))});return k});
+showLink()}
+function host(){if(room)return;room=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join("");V++;B=me;save();connect()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")links.forEach(k=>{if(!k.connected)k.reconnect()})});
 function act(a){const m=M();if(m.over&&a[0]!="d")return;H.push(JSON.stringify(S));if(H.length>200)H.shift();say="";const p=m.turn,g=S.game;
 if(a=="miss"){m.fouls[p]=0;pass(m)}
 else if(a=="foul"){m.fouls[p]++;const three=m.fouls[p]>=3;
@@ -127,10 +129,10 @@ if(g=="straight")[1,2].forEach(n=>field("Player "+n+" rating",m.c["r"+n],"r"+n))
 [1,2].forEach(n=>field(g=="straight"?"Player "+n+" race to":g=="one"?"Player "+n+" balls needed":"Player "+n+" racks to win",m.c["t"+n],"t"+n));
 if(g=="one")field("Games to win",m.c.m,"m");
 $("rl").textContent="";RULES[g].forEach(t=>{const l=document.createElement("li");l.textContent=t;$("rl").append(l)});
-$("note").textContent=NOTE[g]+" Tap a player card to change who is shooting.";tell()}
+$("note").textContent=NOTE[g]+" Tap a player card to change who is shooting.";}
 $("undo").onclick=()=>send("undo");
 let armed=0;$("reset").onclick=e=>{if(!armed){armed=1;e.target.textContent="Tap again to clear";setTimeout(()=>{armed=0;e.target.textContent="New match"},2500);return}armed=0;e.target.textContent="New match";send("reset")};
-if(!guest)try{const v=JSON.parse(localStorage.getItem("poolscorer1"));if(v&&v.d)S=v}catch(e){}
+try{const v=JSON.parse(localStorage.getItem("poolscorer1")),w=JSON.parse(localStorage.getItem("poolscorer1sync")||"{}");if(!Q&&v&&v.d)S=v;if(Q&&w.room==Q&&v&&v.d){S=v;V=+w.V||0;B=String(w.B||"")}}catch(e){}
 draw();
-$("share").onclick=host;if(guest)join();
+$("share").onclick=host;if(Q){room=Q;connect()}
 </script></body></html>
