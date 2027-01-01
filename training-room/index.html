@@ -54,6 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 /* Hero */
 .hero{background:var(--hero-bg);color:var(--hero-ink);position:relative}
 .hero .wrap{padding-block:64px 64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
+.beta{position:absolute;top:8px;right:max(16px,env(safe-area-inset-right,0px));margin:0;font-size:.85rem;line-height:1.2;letter-spacing:.06em;color:var(--hero-ink);opacity:.55}
 .hero-main{display:grid;gap:20px;min-width:0;container-type:inline-size}
 .hero-cover{margin:0;text-align:center}
 .hero-cover img{display:block;width:220px;height:auto;aspect-ratio:440/704;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -340,6 +341,7 @@ footer .grid{gap:10px}
 <body>
 
 <header class="hero">
+  <p class="beta">Beta</p>
   <div class="wrap">
     <div class="hero-main">
     <p class="hero-kicker">The Mental Game Training Room</p>
